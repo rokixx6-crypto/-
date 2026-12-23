@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Сюрприз ✨</title>
+<script src="https://telegram.org"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body, html { width: 100%; height: 100%; background: #000; overflow: hidden; touch-action: none; }
+  canvas { display: block; width: 100vw; height: 100vh; opacity: 0; transition: opacity 1.4s ease; }
+  canvas.visible { opacity: 1; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+if (window.Telegram && window.Telegram.WebApp) {
+  const tg = window.Telegram.WebApp;
+  tg.ready();
+  tg.expand();
+  tg.setHeaderColor('#000000');
+  tg.setBackgroundColor('#000000');
+}
+
+const TEXT = "я тебя люблю * ";
+
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+
+let width, height, dpr;
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  width = window.innerWidth;
+  height = window.innerHeight;
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+let dragX = 0, dragY = 0, isDragging = false, lastX = 0, lastY = 0;
+window.addEventListener('pointerdown', e => { isDragging = true; lastX = e.clientX; lastY = e.clientY; });
+window.addEventListener('pointermove', e => {
+  if (!isDragging) return;
+  dragY += (e.clientX - lastX) * 0.008;
+  dragX += (e.clientY - lastY) * 0.008;
+  lastX = e.clientX; lastY = e.clientY;
+});
+window.addEventListener('pointerup', () => { isDragging = false; });
+
+const points = [];
+const numPetals = 28;
+const goldenAngle = 2.3999632;
+
+for (let p = 0; p < numPetals; p++) {
+  const layer = p / (numPetals - 1);
+  const isCore = layer < 0.32;
+  const baseAngle = p * goldenAngle;
+
+  const openAngle = isCore ? 0.12 + 0.28 * (layer / 0.32) : 0.40 + 0.82 * Math.pow((layer - 0.32) / 0.68, 0.92);
+  const petalWidth = isCore ? 1.32 - 0.22 * (layer / 0.32) : 1.05 + 0.52 * ((layer - 0.32) / 0.68);
+  const petalH = isCore ? 4.7 + 0.4 * (layer / 0.32) : 5.1 + 1.9 * ((layer - 0.32) / 0.68);
+  const baseR = isCore ? 0.20 + 1.05 * (layer / 0.32) : 1.25 + 2.35 * Math.pow((layer - 0.32) / 0.68, 0.9);
+  const yOffset = isCore ? 0.4 + 0.5 * (layer / 0.32) : 0.9 + 1.45 * ((layer - 0.32) / 0.68);
+
+  const stepsU = 46;
+  const stepsW = 56;
+
+  for (let i = 0; i < stepsU; i++) {
+    const u = i / (stepsU - 1);
+    const widthProf = Math.pow(Math.sin(Math.PI * Math.pow(u, 0.64)), 0.5);
+
+    for (let j = 0; j < stepsW; j++) {
+      const w = (j / (stepsW - 1)) * 2 - 1;
+      const distTop = u > 0.65 ? w * w + Math.pow((u - 0.65) / 0.35, 2) : 0;
+      if (distTop > 1.08) continue;
+
+      const isShadow = u > 0.955 || Math.abs(w) > 0.93 || (distTop > 1.0 && distTop <= 1.08);
+      const isRim = !isShadow && (u > 0.89 || Math.abs(w) > 0.86 || (distTop > 0.86 && distTop <= 1.0));
+
+      const twist = (0.75 * (1 - layer) + 0.12) * u;
+      const theta = baseAngle + w * petalWidth * widthProf + twist;
+      const cup = (1 - w * w) * (isCore ? 0.85 : 1.35) * Math.sin(u * Math.PI);
+      const curlOut = Math.pow(u, 2.7) * (isCore ? 0.45 : 2.1) * (0.25 + 0.75 * layer);
+
+      const r = baseR + u * petalH * Math.sin(openAngle) + cup + curlOut;
+      const y = yOffset - u * petalH * Math.cos(openAngle) + w * w * 0.7 * u;
+
+      const nx = Math.cos(theta) * Math.cos(openAngle * 0.72) - w * 0.6 * Math.sin(theta);
+      const ny = -Math.sin(openAngle * 0.72);
+      const nz = Math.sin(theta) * Math.cos(openAngle * 0.72) + w * 0.6 * Math.cos(theta);
+      const ln = Math.hypot(nx, ny, nz) || 1;
+
+      const dot1 = Math.max(0, (nx / ln) * -0.45 + (ny / ln) * -0.5 + (nz / ln) * 0.72);
+      const dot2 = Math.max(0, (nx / ln) * 0.6 + (ny / ln) * 0.3 + (nz / ln) * 0.65);
+      const diff = Math.min(1, dot1 * 0.8 + dot2 * 0.38);
+      const bright = Math.min(1, (0.18 + 0.72 * diff + (1 - layer) * 0.16 * u) * (0.24 + 0.76 * Math.pow(u, 1.2)));
+
+      let color;
+      if (isShadow) color = 'rgb(28, 2, 10)';
+      else if (isRim) color = 'rgb(255, 195, 215)';
+      else if (bright > 0.72) {
+        const t = (bright - 0.72) / 0.28;
+        color = `rgb(255, ${115 + 85 * t | 0}, ${150 + 70 * t | 0})`;
+      } else if (bright > 0.4) {
+        const t = (bright - 0.4) / 0.32;
+        color = `rgb(${195 + 60 * t | 0}, ${20 + 95 * t | 0}, ${55 + 95 * t | 0})`;
+      } else {
+        const t = bright / 0.4;
+        color = `rgb(${85 + 110 * t | 0}, ${5 + 15 * t | 0}, ${18 + 37 * t | 0})`;
+      }
+
+      points.push({ x: r * Math.cos(theta), y, z: r * Math.sin(theta), color, charIdx: (i * 7 + j * 3) % TEXT.length });
+    }
+  }
+}
+
+let t = 0;
+function render() {
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, width, height);
+
+  const ay = 3.55 + Math.sin(t) * 0.2 + dragY;
+  const ax = 0.68 + Math.cos(t * 0.7) * 0.04 + dragX;
+  const cx = Math.cos(ax), sx = Math.sin(ax);
+  const cy = Math.cos(ay), sy = Math.sin(ay);
+
+  const scale = Math.min(width, height) * 0.82;
+  const fontSize = Math.max(7, Math.floor(scale / 65));
+  ctx.font = `600 ${fontSize}px monospace`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  const projected = [];
+  for (let i = 0; i < points.length; i++) {
+    const p = points[i];
+    const y1 = p.y * cx - p.z * sx;
+    const z1 = p.y * sx + p.z * cx;
+    const x2 = p.x * cy + z1 * sy;
+    const z2 = -p.x * sy + z1 * cy;
+
+    const zInv = 1 / (26 - z2);
+    projected.push({
+      px: width / 2 + x2 * zInv * scale * 1.15,
+      py: height / 2 + y1 * zInv * scale * 1.15,
+      z: z2,
+      color: p.color,
+      char: TEXT[p.charIdx]
+    });
+  }
+
+  projected.sort((a, b) => a.z - b.z);
+
+  for (let i = 0; i < projected.length; i++) {
+    const pt = projected[i];
+    ctx.fillStyle = pt.color;
+    ctx.fillText(pt.char, pt.px, pt.py);
+  }
+
+  t += 0.03;
+  requestAnimationFrame(render);
+}
+
+requestAnimationFrame(() => {
+  canvas.classList.add('visible');
+  render();
+});
+</script>
+</body>
+</html>
