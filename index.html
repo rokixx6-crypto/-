@@ -18,7 +18,7 @@
             --gold-dark: #f4a261;
             --red: #ef476f;
             --green: #06d6a0;
-            --blue: #118ab2;
+            --blue: #38bdf8;
             --text: #f8f9fa;
             --text-muted: #adb5bd;
         }
@@ -123,17 +123,19 @@
             margin-top: 6px;
         }
 
-        /* Карточки в стиле Glassmorphism */
+        /* Карточки */
         .card {
+            position: relative;
             background: var(--glass-bg);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 18px;
-            margin-bottom: 18px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            border-radius: 22px;
+            padding: 20px 18px 18px 18px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
             animation: slideUp 0.35s ease-out;
+            overflow: visible;
         }
 
         @keyframes slideUp {
@@ -141,27 +143,111 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* Праздничное оформление карточек вопросов */
+        .question-card {
+            background: linear-gradient(145deg, rgba(26, 39, 72, 0.85), rgba(16, 25, 48, 0.92));
+            border-top: 2px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* Снежная шапка сверху карточки */
+        .snow-cap {
+            position: absolute;
+            top: -5px;
+            left: 14px;
+            right: 14px;
+            height: 9px;
+            background: linear-gradient(180deg, #ffffff 0%, #dbeafe 100%);
+            border-radius: 10px 10px 6px 6px;
+            box-shadow: 0 3px 8px rgba(255, 255, 255, 0.35);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .snow-cap::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 18px;
+            width: 14px;
+            height: 7px;
+            background: #dbeafe;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 42px 2px 0 #dbeafe, 110px -1px 0 #dbeafe, 185px 2px 0 #dbeafe;
+        }
+
+        /* Новогодние наклейки по углам */
+        .corner-sticker-tr {
+            position: absolute;
+            top: -14px;
+            right: -6px;
+            font-size: 28px;
+            transform: rotate(12deg);
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+            pointer-events: none;
+            z-index: 3;
+            animation: gentleSway 3s ease-in-out infinite alternate;
+        }
+
+        .corner-sticker-bl {
+            position: absolute;
+            bottom: -10px;
+            left: -6px;
+            font-size: 24px;
+            transform: rotate(-10deg);
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        /* Водяной знак на фоне карточки */
+        .card-watermark {
+            position: absolute;
+            right: 10px;
+            bottom: 8px;
+            font-size: 74px;
+            opacity: 0.06;
+            pointer-events: none;
+            user-select: none;
+            transform: rotate(-12deg);
+        }
+
+        @keyframes gentleSway {
+            0% { transform: rotate(8deg) scale(1); }
+            100% { transform: rotate(18deg) scale(1.06); }
+        }
+
         /* Разноцветные акценты карточек вопросов */
-        .q-card-0 { border-left: 4px solid var(--gold); }
-        .q-card-1 { border-left: 4px solid var(--red); }
-        .q-card-2 { border-left: 4px solid var(--green); }
-        .q-card-3 { border-left: 4px solid #38bdf8; }
+        .q-card-0 { border-left: 4px solid var(--gold); box-shadow: 0 8px 25px rgba(255, 209, 102, 0.12); }
+        .q-card-1 { border-left: 4px solid var(--red); box-shadow: 0 8px 25px rgba(239, 71, 111, 0.12); }
+        .q-card-2 { border-left: 4px solid var(--green); box-shadow: 0 8px 25px rgba(6, 214, 160, 0.12); }
+        .q-card-3 { border-left: 4px solid var(--blue); box-shadow: 0 8px 25px rgba(56, 189, 248, 0.12); }
 
         .card-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 12px;
+            padding-right: 18px;
         }
 
         .badge {
             background: linear-gradient(135deg, var(--red), #d90429);
-            padding: 4px 12px;
+            padding: 5px 12px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: 700;
-            letter-spacing: 0.5px;
-            box-shadow: 0 2px 8px rgba(239, 71, 111, 0.4);
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 8px rgba(239, 71, 111, 0.45);
+        }
+
+        .hint-pill {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--gold);
+            background: rgba(255, 209, 102, 0.12);
+            border: 1px solid rgba(255, 209, 102, 0.25);
+            padding: 4px 10px;
+            border-radius: 12px;
         }
 
         /* Контрол выбора количества вопросов */
@@ -215,30 +301,64 @@
             cursor: pointer;
         }
 
-        input[type="text"] {
+        /* Поля ввода */
+        .question-input {
             width: 100%;
-            padding: 13px 14px;
-            margin: 6px 0;
+            padding: 14px 15px;
+            margin: 4px 0 10px 0;
+            border-radius: 14px;
+            border: 1.5px solid rgba(255, 209, 102, 0.3);
+            background: rgba(9, 16, 33, 0.8);
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .question-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.22);
+        }
+
+        input[type="text"].opt-input {
+            width: 100%;
+            padding: 12px 14px;
             border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             background: rgba(10, 18, 36, 0.65);
             color: #fff;
             font-family: inherit;
             font-size: 14px;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            transition: all 0.2s;
         }
 
-        input[type="text"]:focus {
+        input[type="text"].opt-input:focus {
             outline: none;
             border-color: var(--gold);
-            box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.2);
+            box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.18);
         }
 
         .option-row {
             display: flex;
             align-items: center;
             gap: 10px;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
+            padding: 4px 6px;
+            border-radius: 14px;
+            transition: background 0.2s, border 0.2s;
+            border: 1px solid transparent;
+        }
+
+        /* Подсветка строки с выбранным правильным ответом */
+        .option-row.correct-selected {
+            background: rgba(6, 214, 160, 0.12);
+            border: 1px solid rgba(6, 214, 160, 0.45);
+        }
+
+        .option-row.correct-selected .opt-input {
+            border-color: rgba(6, 214, 160, 0.6);
         }
 
         input[type="radio"] {
@@ -312,6 +432,8 @@
             border: 1.5px solid rgba(255, 255, 255, 0.1);
             transition: all 0.2s ease;
             font-size: 14px;
+            position: relative;
+            z-index: 2;
         }
 
         .opt-letter {
@@ -406,14 +528,16 @@
     <!-- ЭКРАН 1: КОНСТРУКТОР ТЕСТА -->
     <div id="create-screen" class="hidden">
         <div class="hero-header">
-            <span class="hero-emoji">🎄✨</span>
+            <span class="hero-emoji">🎄⛄✨</span>
             <h1>Новогодний Конструктор</h1>
             <div class="subtitle">Создай свой праздничный квиз и проверь друзей</div>
         </div>
 
-        <div class="card">
-            <label style="font-size: 13px; font-weight: 600; color: var(--gold);">🎁 Название вашего теста:</label>
-            <input type="text" id="quiz-title" placeholder="Например: Насколько хорошо ты меня знаешь? 🎅">
+        <div class="card question-card">
+            <div class="snow-cap"></div>
+            <div class="corner-sticker-tr">🎅</div>
+            <label style="font-size: 13px; font-weight: 700; color: var(--gold);">🎁 Название вашего теста:</label>
+            <input type="text" id="quiz-title" class="question-input" style="margin-top: 8px;" placeholder="Например: Насколько хорошо ты меня знаешь? 🎅">
 
             <div class="count-selector">
                 <div>
@@ -476,6 +600,14 @@
     const MAX_QUESTIONS = 20;
     let currentQuestionCount = 5;
 
+    // Тематические наборы украшений для каждой карточки вопроса
+    const cardDecorations = [
+        { topRight: '🎄', bottomLeft: '🎁', watermark: '🎄' },
+        { topRight: '⛄', bottomLeft: '❄️', watermark: '⛄' },
+        { topRight: '🦌', bottomLeft: '🔔', watermark: '🦌' },
+        { topRight: '🎅', bottomLeft: '🧦', watermark: '❄️' }
+    ];
+
     // Гирлянда
     const garland = document.getElementById('garland');
     for (let i = 0; i < 18; i++) {
@@ -487,13 +619,13 @@
     // Снежинки
     function createSnow() {
         const icons = ['❄', '❅', '✨'];
-        for (let i = 0; i < 22; i++) {
+        for (let i = 0; i < 20; i++) {
             let snow = document.createElement('div');
             snow.className = 'snowflake';
             snow.innerHTML = icons[i % icons.length];
             snow.style.left = Math.random() * 100 + 'vw';
             snow.style.animationDuration = (Math.random() * 4 + 5) + 's';
-            snow.style.opacity = Math.random() * 0.7 + 0.2;
+            snow.style.opacity = Math.random() * 0.65 + 0.2;
             snow.style.fontSize = (Math.random() * 10 + 10) + 'px';
             document.body.appendChild(snow);
         }
@@ -522,7 +654,21 @@
         renderStats(statsData);
     }
 
-    // Управление количеством вопросов (от 0 до 20) с сохранением уже введенного текста
+    // Подсветка выбранного правильного варианта в конструкторе
+    function highlightCorrectRow(qIndex, optIndex) {
+        for (let j = 0; j < 4; j++) {
+            const row = document.getElementById(`row-${qIndex}-${j}`);
+            if (row) {
+                if (j === optIndex) {
+                    row.classList.add('correct-selected');
+                } else {
+                    row.classList.remove('correct-selected');
+                }
+            }
+        }
+    }
+
+    // Управление количеством вопросов (от 0 до 20)
     function setQuestionCount(val) {
         const newCount = Math.max(0, Math.min(MAX_QUESTIONS, parseInt(val) || 0));
         const savedInputs = {};
@@ -567,7 +713,7 @@
         if (count === 0) {
             container.innerHTML = `
                 <div class="card empty-box">
-                    <div style="font-size: 36px; margin-bottom: 8px;">⛄</div>
+                    <div style="font-size: 40px; margin-bottom: 8px;">⛄🎄</div>
                     <b>Выбрано 0 вопросов</b>
                     <p style="font-size: 13px; margin-top: 6px;">Передвиньте ползунок выше или нажмите «Добавить ещё вопрос», чтобы добавить карточки с вопросами.</p>
                 </div>
@@ -580,23 +726,31 @@
         for (let i = 0; i < count; i++) {
             const prev = savedInputs[i] || { q: "", c: "0", opts: ["", "", "", ""] };
             const cardAccent = `q-card-${i % 4}`;
+            const decor = cardDecorations[i % cardDecorations.length];
 
             let html = `
-                <div class="card ${cardAccent}">
+                <div class="card question-card ${cardAccent}">
+                    <div class="snow-cap"></div>
+                    <div class="corner-sticker-tr">${decor.topRight}</div>
+                    <div class="corner-sticker-bl">${decor.bottomLeft}</div>
+                    <div class="card-watermark">${decor.watermark}</div>
+
                     <div class="card-top">
                         <span class="badge">Вопрос ${i + 1} из ${count}</span>
-                        <span style="font-size: 12px; color: var(--text-muted);">🎄 Выберите верный ответ</span>
+                        <span class="hint-pill">✨ Отметьте верный</span>
                     </div>
-                    <input type="text" id="q-${i}" value="${escapeHtml(prev.q)}" placeholder="Напишите вопрос №${i + 1}...">
-                    <div style="margin-top: 8px;">
+                    <input type="text" id="q-${i}" class="question-input" value="${escapeHtml(prev.q)}" placeholder="Напишите вопрос №${i + 1}...">
+                    <div style="margin-top: 4px; position: relative; z-index: 2;">
             `;
 
             for (let j = 0; j < 4; j++) {
-                const isChecked = String(prev.c) === String(j) ? 'checked' : '';
+                const isSelected = String(prev.c) === String(j);
+                const isChecked = isSelected ? 'checked' : '';
+                const rowClass = isSelected ? 'option-row correct-selected' : 'option-row';
                 html += `
-                    <div class="option-row">
-                        <input type="radio" name="correct-${i}" value="${j}" ${isChecked}>
-                        <input type="text" id="q-${i}-opt-${j}" value="${escapeHtml(prev.opts[j])}" placeholder="Вариант ${letters[j]}">
+                    <div class="${rowClass}" id="row-${i}-${j}">
+                        <input type="radio" name="correct-${i}" value="${j}" ${isChecked} onchange="highlightCorrectRow(${i}, ${j})">
+                        <input type="text" id="q-${i}-opt-${j}" class="opt-input" value="${escapeHtml(prev.opts[j])}" placeholder="Вариант ${letters[j]}">
                     </div>
                 `;
             }
@@ -657,12 +811,19 @@
 
         currentQuizData.questions.forEach((item, qIndex) => {
             const cardAccent = `q-card-${qIndex % 4}`;
+            const decor = cardDecorations[qIndex % cardDecorations.length];
+
             let html = `
-                <div class="card ${cardAccent}">
+                <div class="card question-card ${cardAccent}">
+                    <div class="snow-cap"></div>
+                    <div class="corner-sticker-tr">${decor.topRight}</div>
+                    <div class="corner-sticker-bl">${decor.bottomLeft}</div>
+                    <div class="card-watermark">${decor.watermark}</div>
+
                     <div class="card-top">
                         <span class="badge">Вопрос ${qIndex + 1} / ${total}</span>
                     </div>
-                    <h3 style="margin: 0 0 12px 0; font-size: 16px; line-height: 1.4;">${escapeHtml(item.q)}</h3>
+                    <h3 style="margin: 0 0 12px 0; font-size: 16px; line-height: 1.4; position: relative; z-index: 2;">${escapeHtml(item.q)}</h3>
             `;
             item.opts.forEach((opt, optIndex) => {
                 html += `
@@ -722,7 +883,6 @@
             return;
         }
 
-        // Подиум топ-3
         if (data.results.length >= 1) {
             podium.classList.remove('hidden');
             const top = data.results;
