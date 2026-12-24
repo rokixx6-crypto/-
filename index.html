@@ -860,7 +860,8 @@
         <div id="single-question-container"></div>
 
         <button type="button" id="next-question-btn" class="btn btn-gold hidden" onclick="nextQuestion()">➡️ Следующий вопрос</button>
-        <button type="button" id="finish-quiz-btn" class="btn btn-green hidden" onclick="submitQuiz()">🎉 Завершить и сохранить результат</button>
+        <button type="button" id="finish-quiz-btn" class="btn btn-green hidden" onclick="showImmediateResults()">🎉 Показать результаты</button>
+
     </div>
 
     <!-- ЭКРАН 3: СТАТИСТИКА -->
@@ -870,6 +871,21 @@
             <h1>Таблица Лидеров</h1>
             <div class="subtitle" id="stats-title"></div>
         </div>
+                <div id="personal-result-card" class="card theme-1 decorated-box hidden">
+            <div style="position: relative; z-index: 3; text-align: center;">
+                <span class="badge">✨ Ваш результат</span>
+                <div id="personal-score-text" style="font-size: 36px; font-weight: 900; color: #ffe66d; margin: 8px 0;">0 / 0</div>
+            </div>
+            <div style="position: relative; z-index: 3;">
+                <label style="font-size: 12px; font-weight: 800; color: #ffe66d;">👤 Имя в общей статистике:</label>
+                <input type="text" id="player-nickname-input" class="question-input" style="margin-top: 6px;" placeholder="Введите ваш ник..." oninput="handleNicknameChange()">
+                <label style="display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.16); padding: 10px 14px; border-radius: 14px; font-size: 13px; font-weight: 700; cursor: pointer;">
+                    <span>🎭 Участвовать анонимно</span>
+                    <input type="checkbox" id="anon-checkbox" style="width: 20px; height: 20px; accent-color: #ffe66d;" onchange="handleAnonToggle()">
+                </label>
+            </div>
+        </div>
+
 
         <div id="podium-container" class="podium hidden"></div>
 
@@ -1280,6 +1296,79 @@
         const text = `🎄 Пройди мой новогодний тест!`;
         tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(text)}`);
     }
+    let currentAttemptId = null;
+
+    function getDefaultTgName() {
+        const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+        if (!u) return "";
+        return u.username ? "@" + u.username : [u.first_name, u.last_name].filter(Boolean).join(" ");
+    }
+
+    function getStorageKey() {
+        return `ny_quiz_results_${quizId || 'default'}`;
+    }
+
+    function showImmediateResults() {
+        const total = currentQuizData.questions.length;
+        document.getElementById('play-screen').classList.add('hidden');
+        document.getElementById('stats-screen').classList.remove('hidden');
+        document.getElementById('personal-result-card').classList.remove('hidden');
+        document.getElementById('personal-score-text').innerText = `${currentScore} / ${total}`;
+
+        const nickInput = document.getElementById('player-nickname-input');
+        const anonBox = document.getElementById('anon-checkbox');
+        const defName = getDefaultTgName();
+
+        if (defName) {
+            nickInput.value = defName;
+            anonBox.checked = false;
+            nickInput.disabled = false;
+        } else {
+            anonBox.checked = true;
+            nickInput.disabled = true;
+        }
+
+        currentAttemptId = 'att_' + Date.now();
+        updateLeaderboard();
+    }
+
+    function handleAnonToggle() {
+        const isAnon = document.getElementById('anon-checkbox').checked;
+        document.getElementById('player-nickname-input').disabled = isAnon;
+        updateLeaderboard();
+    }
+
+    function handleNicknameChange() {
+        const anonBox = document.getElementById('anon-checkbox');
+        if (anonBox.checked) {
+            anonBox.checked = false;
+            document.getElementById('player-nickname-input').disabled = false;
+        }
+        updateLeaderboard();
+    }
+
+    function updateLeaderboard() {
+        const isAnon = document.getElementById('anon-checkbox').checked;
+        const typed = document.getElementById('player-nickname-input').value.trim();
+        const playerName = (isAnon || !typed) ? "🎭 Аноним" : typed;
+
+        let saved = [];
+        try { saved = JSON.parse(localStorage.getItem(getStorageKey()) || "[]"); } catch (e) {}
+
+        const record = { attemptId: currentAttemptId, name: playerName, score: currentScore, total: currentQuizData.questions.length };
+        const idx = saved.findIndex(r => r.attemptId === currentAttemptId);
+        if (idx >= 0) saved[idx] = record; else saved.push(record);
+
+        try { localStorage.setItem(getStorageKey(), JSON.stringify(saved)); } catch (e) {}
+
+        const baseResults = Array.isArray(currentQuizData.results) ? currentQuizData.results : [];
+        const merged = [...baseResults, ...saved].sort((a, b) => b.score - a.score);
+
+        document.getElementById('stats-list').innerHTML = "";
+        document.getElementById('podium-container').innerHTML = "";
+        renderStats({ title: currentQuizData.title, results: merged });
+    }
+
 </script>
 </body>
 </html>
