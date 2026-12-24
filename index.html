@@ -35,7 +35,7 @@
             background-attachment: fixed;
             color: var(--text);
             margin: 0;
-            padding: 20px 14px 52px 14px;
+            padding: 22px 14px 52px 14px;
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
@@ -66,29 +66,29 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 18px;
+            height: 16px;
             display: flex;
             justify-content: space-around;
             z-index: 1001;
             pointer-events: none;
-            background: linear-gradient(180deg, rgba(0,0,0,0.35), transparent);
+            background: linear-gradient(180deg, rgba(0,0,0,0.3), transparent);
         }
 
         .bulb {
-            width: 12px;
-            height: 16px;
-            border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
-            animation: glow 1.2s infinite alternate;
+            width: 10px;
+            height: 14px;
+            border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+            animation: glow 1.3s infinite alternate;
         }
 
-        .bulb:nth-child(4n+1) { background: #ff2a6d; box-shadow: 0 3px 15px #ff2a6d; animation-delay: 0s; }
-        .bulb:nth-child(4n+2) { background: #ffe600; box-shadow: 0 3px 15px #ffe600; animation-delay: 0.3s; }
-        .bulb:nth-child(4n+3) { background: #05ffa1; box-shadow: 0 3px 15px #05ffa1; animation-delay: 0.6s; }
-        .bulb:nth-child(4n+4) { background: #00d9ff; box-shadow: 0 3px 15px #00d9ff; animation-delay: 0.9s; }
+        .bulb:nth-child(4n+1) { background: #ff2a6d; box-shadow: 0 2px 12px #ff2a6d; animation-delay: 0s; }
+        .bulb:nth-child(4n+2) { background: #ffe600; box-shadow: 0 2px 12px #ffe600; animation-delay: 0.3s; }
+        .bulb:nth-child(4n+3) { background: #05ffa1; box-shadow: 0 2px 12px #05ffa1; animation-delay: 0.6s; }
+        .bulb:nth-child(4n+4) { background: #00d9ff; box-shadow: 0 2px 12px #00d9ff; animation-delay: 0.9s; }
 
         @keyframes glow {
-            0% { opacity: 0.55; transform: scale(0.92); }
-            100% { opacity: 1; transform: scale(1.22); }
+            0% { opacity: 0.5; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.15); }
         }
 
         /* Снежинки */
@@ -120,7 +120,7 @@
             position: relative;
             text-align: center;
             margin-bottom: 28px;
-            padding: 22px 14px 20px 14px;
+            padding: 26px 14px 20px 14px;
             background: linear-gradient(135deg, rgba(255, 51, 102, 0.45), rgba(255, 190, 11, 0.35), rgba(0, 180, 216, 0.4));
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -155,8 +155,8 @@
         .card {
             position: relative;
             border-radius: 24px;
-            padding: 28px 16px 24px 16px;
-            margin-bottom: 32px;
+            padding: 30px 16px 20px 16px;
+            margin-bottom: 30px;
             box-shadow: 0 12px 28px rgba(16, 0, 43, 0.45);
             animation: slideUp 0.35s ease-out;
             overflow: visible;
@@ -193,118 +193,80 @@
         }
 
         /* =========================================================
-           КОНТУРНЫЙ ДЕКОР КАРТОЧЕК: СНЕГ, СОСУЛЬКИ, ГИРЛЯНДЫ, МИШУРА
+           АККУРАТНЫЙ НОВОГОДНИЙ ДЕКОР: СНЕЖНАЯ ШАПКА, СОСУЛЬКИ И ОГОНЬКИ
            ========================================================= */
 
-        /* 1. Пышный сугроб + сосульки по верхнему краю блока */
-        .card-snow-top {
+        /* Мягкий сугроб сверху карточки */
+        .snow-ledge {
             position: absolute;
-            top: -11px;
-            left: 10px;
-            right: 10px;
-            height: 26px;
+            top: -8px;
+            left: 16px;
+            right: 16px;
+            height: 14px;
+            background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 85%, #bae6fd 100%);
+            border-radius: 14px 14px 8px 8px;
+            box-shadow:
+                0 3px 8px rgba(0, 0, 0, 0.18),
+                inset 0 2px 3px #ffffff;
             pointer-events: none;
             z-index: 6;
         }
 
-        .card-snow-top svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-            filter: drop-shadow(0 3px 6px rgba(186, 230, 253, 0.65));
-        }
-
-        /* 2. Светящаяся гирлянда прямо по верхнему контуру карточки */
-        .card-garland {
+        /* Плавные полупрозрачные сосульки, свисающие только из-под верхнего сугроба */
+        .icicles-row {
             position: absolute;
-            top: 4px;
-            left: 16px;
-            right: 16px;
-            height: 14px;
+            top: 5px;
+            left: 24px;
+            right: 28px;
+            height: 18px;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             pointer-events: none;
+            z-index: 5;
+        }
+
+        .icicle {
+            width: 6px;
+            border-radius: 2px 2px 6px 6px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(186, 230, 253, 0.72) 60%, rgba(255, 255, 255, 0.25) 100%);
+            box-shadow: 0 2px 5px rgba(186, 230, 253, 0.45);
+        }
+
+        .icicle:nth-child(3n+1) { height: 15px; width: 6px; }
+        .icicle:nth-child(3n+2) { height: 9px;  width: 5px; opacity: 0.85; }
+        .icicle:nth-child(3n+3) { height: 12px; width: 5px; }
+
+        /* Аккуратная гирлянда с маленькими огоньками, вплетённая в снежный край */
+        .card-garland {
+            position: absolute;
+            top: -2px;
+            left: 22px;
+            right: 26px;
+            height: 10px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            pointer-events: none;
             z-index: 7;
         }
 
-        /* Провод гирлянды */
-        .card-garland::before {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: 0;
-            right: 0;
-            height: 6px;
-            border-bottom: 1.5px solid rgba(15, 23, 42, 0.55);
-            border-radius: 50%;
-        }
-
         .mini-bulb {
-            width: 8px;
-            height: 11px;
-            border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
-            animation: bulbBlink 1.1s infinite alternate;
-            position: relative;
-            z-index: 2;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            animation: bulbBlink 1.2s infinite alternate;
         }
 
-        .mini-bulb:nth-child(4n+1) { background: #ff2a6d; box-shadow: 0 0 10px #ff2a6d, 0 0 4px #fff; animation-delay: 0s; }
-        .mini-bulb:nth-child(4n+2) { background: #ffe600; box-shadow: 0 0 10px #ffe600, 0 0 4px #fff; animation-delay: 0.25s; }
-        .mini-bulb:nth-child(4n+3) { background: #05ffa1; box-shadow: 0 0 10px #05ffa1, 0 0 4px #fff; animation-delay: 0.5s; }
-        .mini-bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8, 0 0 4px #fff; animation-delay: 0.75s; }
+        .mini-bulb:nth-child(4n+1) { background: #ff2a6d; box-shadow: 0 0 8px #ff2a6d; animation-delay: 0s; }
+        .mini-bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 8px #ffd166; animation-delay: 0.3s; }
+        .mini-bulb:nth-child(4n+3) { background: #00e676; box-shadow: 0 0 8px #00e676; animation-delay: 0.6s; }
+        .mini-bulb:nth-child(4n+4) { background: #00d9ff; box-shadow: 0 0 8px #00d9ff; animation-delay: 0.9s; }
 
         @keyframes bulbBlink {
-            0% { opacity: 0.45; transform: scale(0.88); }
+            0% { opacity: 0.55; transform: scale(0.85); }
             100% { opacity: 1; transform: scale(1.2); }
-        }
-
-        /* 3. Боковые ледяные сосульки по левому и правому краю карточки */
-        .icicles-left,
-        .icicles-right {
-            position: absolute;
-            top: 24px;
-            bottom: 24px;
-            width: 10px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-around;
-            pointer-events: none;
-            z-index: 6;
-        }
-
-        .icicles-left { left: -7px; align-items: flex-end; }
-        .icicles-right { right: -7px; align-items: flex-start; }
-
-        .side-ice {
-            width: 8px;
-            height: 18px;
-            background: linear-gradient(180deg, #ffffff 0%, #bae6fd 55%, rgba(186, 230, 253, 0.2) 100%);
-            clip-path: polygon(0 0, 100% 0, 50% 100%);
-            filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.5));
-        }
-
-        .side-ice:nth-child(even) {
-            height: 13px;
-            width: 6px;
-        }
-
-        /* 4. Нижний сугроб + свисающие снизу сосульки */
-        .card-snow-bottom {
-            position: absolute;
-            bottom: -14px;
-            left: 12px;
-            right: 12px;
-            height: 22px;
-            pointer-events: none;
-            z-index: 6;
-        }
-
-        .card-snow-bottom svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-            filter: drop-shadow(0 3px 6px rgba(186, 230, 253, 0.6));
         }
 
         /* Новогодние стикеры по углам */
@@ -322,7 +284,7 @@
 
         .corner-sticker-bl {
             position: absolute;
-            bottom: -14px;
+            bottom: -12px;
             left: -6px;
             font-size: 28px;
             transform: rotate(-10deg);
@@ -963,43 +925,20 @@
         { topRight: '🎅', bottomLeft: '🧦', watermark: '🎅' }
     ];
 
-    // Функция генерации контурного декора (верхний сугроб с сосульками, гирлянда, боковые и нижние сосульки)
+    // Аккуратная снежная шапка, плавные сосульки сверху и маленькие огоньки
     function getContourDecorHTML() {
+        let icicles = '';
+        for (let i = 0; i < 14; i++) {
+            icicles += '<span class="icicle"></span>';
+        }
         let bulbs = '';
-        for (let b = 0; b < 11; b++) {
+        for (let b = 0; b < 10; b++) {
             bulbs += '<span class="mini-bulb"></span>';
         }
         return `
-            <div class="card-snow-top">
-                <svg viewBox="0 0 400 28" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="snowTopGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#ffffff"/>
-                            <stop offset="70%" stop-color="#e0f2fe"/>
-                            <stop offset="100%" stop-color="#bae6fd"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M0,10 Q25,0 55,9 T115,8 T180,9 T245,7 T315,9 T375,8 L400,11 L400,15 L382,15 L376,26 L370,15 L335,15 L330,22 L325,15 L270,15 L264,27 L258,15 L210,15 L205,21 L200,15 L145,15 L139,25 L133,15 L85,15 L80,22 L75,15 L32,15 L26,26 L20,15 L0,15 Z" fill="url(#snowTopGrad)"/>
-                </svg>
-            </div>
+            <div class="snow-ledge"></div>
+            <div class="icicles-row">${icicles}</div>
             <div class="card-garland">${bulbs}</div>
-            <div class="icicles-left">
-                <span class="side-ice"></span>
-                <span class="side-ice"></span>
-                <span class="side-ice"></span>
-                <span class="side-ice"></span>
-            </div>
-            <div class="icicles-right">
-                <span class="side-ice"></span>
-                <span class="side-ice"></span>
-                <span class="side-ice"></span>
-                <span class="side-ice"></span>
-            </div>
-            <div class="card-snow-bottom">
-                <svg viewBox="0 0 400 24" preserveAspectRatio="none">
-                    <path d="M5,4 Q45,0 90,5 T180,4 T275,5 T360,3 L395,5 L395,9 L365,9 L360,21 L355,9 L295,9 L290,17 L285,9 L220,9 L214,23 L208,9 L140,9 L135,18 L130,9 L65,9 L59,21 L53,9 L5,9 Z" fill="#e0f2fe"/>
-                </svg>
-            </div>
         `;
     }
 
