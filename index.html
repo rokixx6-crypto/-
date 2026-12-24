@@ -122,6 +122,7 @@
             padding: 20px 14px;
             background: linear-gradient(135deg, rgba(255, 51, 102, 0.45), rgba(255, 190, 11, 0.35), rgba(0, 180, 216, 0.4));
             backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-radius: 24px;
             border: 2px solid rgba(255, 230, 109, 0.55);
             box-shadow: 0 10px 30px rgba(255, 0, 110, 0.3);
@@ -159,6 +160,7 @@
             animation: slideUp 0.35s ease-out;
             overflow: visible;
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
 
         @keyframes slideUp {
@@ -239,7 +241,6 @@
             z-index: 5;
         }
 
-        /* Обёртка для обрезки огромной фоновой картинки строго по границам карточки */
         .watermark-bg {
             position: absolute;
             inset: 0;
@@ -253,7 +254,6 @@
             z-index: 1;
         }
 
-        /* Большая фоновая иллюстрация на всю карточку вопроса */
         .card-watermark {
             font-size: 270px;
             line-height: 1;
@@ -318,23 +318,57 @@
             gap: 12px;
         }
 
+        /* ==========================================
+           СТИЛЬ LIQUID GLASS ДЛЯ ВСЕХ КНОПОК
+           ========================================== */
         .btn-circle {
-            width: 36px;
-            height: 36px;
+            position: relative;
+            overflow: hidden;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
-            border: none;
-            background: #ffe66d;
-            color: #2b0900;
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.42) 0%,
+                rgba(255, 230, 109, 0.25) 50%,
+                rgba(255, 255, 255, 0.14) 100%
+            );
+            backdrop-filter: blur(14px) saturate(180%);
+            -webkit-backdrop-filter: blur(14px) saturate(180%);
+            color: #ffffff;
             font-size: 22px;
             font-weight: 900;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+            box-shadow:
+                0 6px 16px rgba(0, 0, 0, 0.25),
+                inset 0 2px 4px rgba(255, 255, 255, 0.8),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.18);
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
         }
 
-        .btn-circle:active { transform: scale(0.9); }
+        .btn-circle::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 15%;
+            width: 70%;
+            height: 45%;
+            border-radius: 50%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+            pointer-events: none;
+        }
+
+        .btn-circle:active {
+            transform: scale(0.88);
+            box-shadow:
+                0 2px 8px rgba(0, 0, 0, 0.3),
+                inset 0 1px 2px rgba(255, 255, 255, 0.6);
+        }
 
         .count-value {
             font-size: 22px;
@@ -354,7 +388,7 @@
             cursor: pointer;
         }
 
-        /* Светлые красочные поля ввода */
+        /* Поля ввода */
         .question-input {
             position: relative;
             z-index: 3;
@@ -365,6 +399,7 @@
             border: 2px solid rgba(255, 255, 255, 0.6);
             background: rgba(255, 255, 255, 0.24);
             backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             color: #ffffff;
             font-family: inherit;
             font-size: 14px;
@@ -392,6 +427,7 @@
             border: 1.5px solid rgba(255, 255, 255, 0.4);
             background: rgba(255, 255, 255, 0.18);
             backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             color: #ffffff;
             font-family: inherit;
             font-size: 14px;
@@ -418,7 +454,6 @@
             border: 1.5px solid transparent;
         }
 
-        /* Подсветка выбранного верного ответа */
         .option-row.correct-selected {
             background: rgba(255, 230, 109, 0.32);
             border: 1.5px solid #ffe66d;
@@ -438,30 +473,140 @@
             flex-shrink: 0;
         }
 
-        /* Кнопки */
+        /* Основные кнопки в стиле Apple Liquid Glass */
         .btn {
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 10px;
             width: 100%;
-            padding: 16px;
-            border: none;
-            border-radius: 16px;
+            padding: 16px 20px;
+            border-radius: 22px;
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(18px) saturate(190%);
+            -webkit-backdrop-filter: blur(18px) saturate(190%);
             font-family: inherit;
             font-size: 15px;
             font-weight: 800;
-            color: #fff;
+            letter-spacing: 0.2px;
+            color: #ffffff;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
             cursor: pointer;
-            margin-top: 12px;
-            transition: transform 0.12s;
+            margin-top: 14px;
+            box-shadow:
+                0 10px 26px rgba(0, 0, 0, 0.3),
+                inset 0 2px 3px rgba(255, 255, 255, 0.8),
+                inset 0 -3px 8px rgba(0, 0, 0, 0.22);
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease;
         }
 
-        .btn:active { transform: scale(0.97); }
-        .btn-red { background: linear-gradient(135deg, #ff2a6d, #ff5e3a); box-shadow: 0 6px 20px rgba(255, 42, 109, 0.5); }
-        .btn-green { background: linear-gradient(135deg, #00e676, #00b4d8); color: #042f2e; box-shadow: 0 6px 20px rgba(0, 230, 118, 0.45); }
-        .btn-gold { background: linear-gradient(135deg, #ffe66d, #ff9f1c); color: #2b0900; box-shadow: 0 6px 20px rgba(255, 230, 109, 0.45); }
-        .btn-outline { background: rgba(255, 255, 255, 0.15); border: 2px dashed #ffe66d; color: #ffe66d; }
+        /* Верхний глянцевый жидкий блик линзы */
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 4%;
+            right: 4%;
+            height: 46%;
+            border-radius: 18px 18px 50% 50% / 14px 14px 20px 20px;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.68) 0%,
+                rgba(255, 255, 255, 0.18) 65%,
+                rgba(255, 255, 255, 0.0) 100%
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Переливающийся световой блик при нажатии/наведении */
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.45),
+                transparent
+            );
+            transform: rotate(25deg);
+            transition: left 0.55s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .btn:hover::after,
+        .btn:active::after {
+            left: 135%;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+            box-shadow:
+                0 4px 14px rgba(0, 0, 0, 0.35),
+                inset 0 1px 2px rgba(255, 255, 255, 0.55),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Цветовые оттенки жидкого стекла */
+        .btn-red {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 42, 109, 0.58) 0%,
+                rgba(255, 94, 58, 0.38) 50%,
+                rgba(217, 4, 41, 0.55) 100%
+            );
+            border-color: rgba(255, 180, 200, 0.75);
+            box-shadow:
+                0 10px 28px rgba(255, 42, 109, 0.4),
+                inset 0 2px 3px rgba(255, 255, 255, 0.8),
+                inset 0 -3px 8px rgba(150, 0, 40, 0.35);
+        }
+
+        .btn-green {
+            background: linear-gradient(
+                135deg,
+                rgba(0, 230, 118, 0.52) 0%,
+                rgba(0, 180, 216, 0.38) 50%,
+                rgba(5, 150, 105, 0.55) 100%
+            );
+            border-color: rgba(167, 243, 208, 0.8);
+            box-shadow:
+                0 10px 28px rgba(0, 230, 118, 0.35),
+                inset 0 2px 3px rgba(255, 255, 255, 0.85),
+                inset 0 -3px 8px rgba(4, 90, 60, 0.35);
+        }
+
+        .btn-gold {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 230, 109, 0.55) 0%,
+                rgba(255, 159, 28, 0.4) 50%,
+                rgba(245, 158, 11, 0.55) 100%
+            );
+            border-color: rgba(255, 243, 176, 0.85);
+            box-shadow:
+                0 10px 28px rgba(255, 190, 11, 0.38),
+                inset 0 2px 3px rgba(255, 255, 255, 0.85),
+                inset 0 -3px 8px rgba(140, 70, 0, 0.3);
+        }
+
+        .btn-outline {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.26) 0%,
+                rgba(255, 255, 255, 0.08) 50%,
+                rgba(255, 255, 255, 0.2) 100%
+            );
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            color: #ffffff;
+        }
 
         /* Прогресс-бар при прохождении теста */
         .progress-wrapper {
@@ -488,30 +633,59 @@
             font-weight: 700;
         }
 
-        /* Варианты ответа в режиме игры */
+        /* Варианты ответа в режиме игры тоже в стиле Liquid Glass */
         .quiz-option {
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             gap: 12px;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(4px);
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.28) 0%,
+                rgba(255, 255, 255, 0.1) 50%,
+                rgba(255, 255, 255, 0.2) 100%
+            );
+            backdrop-filter: blur(14px) saturate(160%);
+            -webkit-backdrop-filter: blur(14px) saturate(160%);
             padding: 13px 15px;
-            border-radius: 14px;
-            margin: 9px 0;
+            border-radius: 18px;
+            margin: 10px 0;
             cursor: pointer;
-            border: 2px solid rgba(255, 255, 255, 0.35);
-            transition: all 0.2s ease;
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            box-shadow:
+                0 6px 16px rgba(0, 0, 0, 0.18),
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.7),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.15);
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease;
             font-size: 14px;
-            font-weight: 600;
-            position: relative;
+            font-weight: 700;
             z-index: 3;
         }
 
+        .quiz-option::before {
+            content: '';
+            position: absolute;
+            top: 1px;
+            left: 3%;
+            right: 3%;
+            height: 44%;
+            border-radius: 14px 14px 40% 40%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+            pointer-events: none;
+        }
+
+        .quiz-option:active {
+            transform: scale(0.98);
+        }
+
         .opt-letter {
-            width: 30px;
-            height: 30px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.28);
+            width: 32px;
+            height: 32px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.15));
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -523,13 +697,23 @@
 
         .quiz-option.selected {
             border-color: #ffe66d;
-            background: rgba(255, 230, 109, 0.38);
+            background: linear-gradient(
+                135deg,
+                rgba(255, 230, 109, 0.55) 0%,
+                rgba(255, 190, 11, 0.32) 50%,
+                rgba(255, 230, 109, 0.48) 100%
+            );
+            box-shadow:
+                0 8px 22px rgba(255, 209, 102, 0.35),
+                inset 0 2px 3px rgba(255, 255, 255, 0.85),
+                inset 0 -2px 6px rgba(180, 100, 0, 0.25);
             transform: translateX(4px);
         }
 
         .quiz-option.selected .opt-letter {
-            background: #ffe66d;
+            background: linear-gradient(135deg, #ffe66d, #ff9f1c);
             color: #2b0900;
+            border-color: #ffffff;
         }
 
         /* Подиум и статистика */
@@ -547,6 +731,7 @@
             text-align: center;
             background: rgba(255, 255, 255, 0.2);
             backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             border-radius: 16px 16px 8px 8px;
             padding: 10px 6px;
             border: 2px solid rgba(255, 255, 255, 0.4);
