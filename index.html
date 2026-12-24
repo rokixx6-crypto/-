@@ -6,21 +6,17 @@
     <title>Новогодний Квиз 🎄</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap');
 
         :root {
-            --bg-top: #091326;
-            --bg-mid: #16223f;
-            --bg-bot: #23142c;
-            --glass-bg: rgba(255, 255, 255, 0.08);
-            --glass-border: rgba(255, 255, 255, 0.16);
             --gold: #ffd166;
-            --gold-dark: #f4a261;
-            --red: #ef476f;
-            --green: #06d6a0;
-            --blue: #38bdf8;
-            --text: #f8f9fa;
-            --text-muted: #adb5bd;
+            --gold-bright: #ffe66d;
+            --red: #ff3366;
+            --crimson: #c9184a;
+            --green: #00e676;
+            --emerald: #00b4d8;
+            --text: #ffffff;
+            --text-soft: #e2e8f0;
         }
 
         * {
@@ -30,50 +26,78 @@
 
         body {
             font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+            /* Насыщенный красочный праздничный фон: изумрудно-сине-рубиновый с сиянием */
+            background: 
+                radial-gradient(circle at 15% 15%, rgba(255, 51, 102, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(0, 230, 118, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 50% 60%, rgba(255, 209, 102, 0.25) 0%, transparent 55%),
+                radial-gradient(circle at 80% 85%, rgba(131, 56, 236, 0.45) 0%, transparent 50%),
+                linear-gradient(155deg, #1b1464 0%, #3a0ca3 35%, #7209b7 70%, #b5179e 100%);
+            background-attachment: fixed;
             color: var(--text);
             margin: 0;
-            padding: 16px 16px 40px 16px;
+            padding: 18px 14px 48px 14px;
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
         }
 
-        /* Декоративная гирлянда сверху */
+        /* Декоративные светящиеся боке-огни на фоне */
+        .bokeh {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(22px);
+            opacity: 0.55;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatBokeh 8s ease-in-out infinite alternate;
+        }
+        .b1 { width: 140px; height: 140px; background: #ffbe0b; top: 8%; left: -30px; }
+        .b2 { width: 170px; height: 170px; background: #ff006e; top: 38%; right: -40px; animation-delay: 2s; }
+        .b3 { width: 150px; height: 150px; background: #00f5d4; bottom: 12%; left: -20px; animation-delay: 4s; }
+
+        @keyframes floatBokeh {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-25px) scale(1.15); }
+        }
+
+        /* Яркая новогодняя гирлянда сверху */
         .garland {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            height: 14px;
+            height: 18px;
             display: flex;
             justify-content: space-around;
             z-index: 1001;
             pointer-events: none;
+            background: linear-gradient(180deg, rgba(0,0,0,0.35), transparent);
         }
 
         .bulb {
-            width: 10px;
-            height: 14px;
+            width: 12px;
+            height: 16px;
             border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
-            animation: glow 1.5s infinite alternate;
+            animation: glow 1.2s infinite alternate;
         }
 
-        .bulb:nth-child(4n+1) { background: #ef476f; box-shadow: 0 2px 12px #ef476f; animation-delay: 0s; }
-        .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 2px 12px #ffd166; animation-delay: 0.4s; }
-        .bulb:nth-child(4n+3) { background: #06d6a0; box-shadow: 0 2px 12px #06d6a0; animation-delay: 0.8s; }
-        .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 2px 12px #38bdf8; animation-delay: 1.2s; }
+        .bulb:nth-child(4n+1) { background: #ff2a6d; box-shadow: 0 3px 15px #ff2a6d; animation-delay: 0s; }
+        .bulb:nth-child(4n+2) { background: #ffe600; box-shadow: 0 3px 15px #ffe600; animation-delay: 0.3s; }
+        .bulb:nth-child(4n+3) { background: #05ffa1; box-shadow: 0 3px 15px #05ffa1; animation-delay: 0.6s; }
+        .bulb:nth-child(4n+4) { background: #00d9ff; box-shadow: 0 3px 15px #00d9ff; animation-delay: 0.9s; }
 
         @keyframes glow {
-            0% { opacity: 0.4; transform: scale(0.9); }
-            100% { opacity: 1; transform: scale(1.15); }
+            0% { opacity: 0.55; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.22); }
         }
 
         /* Снежинки */
         .snowflake {
             position: fixed;
             top: -15px;
-            color: rgba(255, 255, 255, 0.75);
+            color: #ffffff;
+            text-shadow: 0 0 6px rgba(255,255,255,0.8);
             user-select: none;
             z-index: 999;
             pointer-events: none;
@@ -87,55 +111,55 @@
 
         .container {
             max-width: 520px;
-            margin: 12px auto 0 auto;
+            margin: 14px auto 0 auto;
             position: relative;
             z-index: 10;
         }
 
+        /* Праздничная шапка */
         .hero-header {
             text-align: center;
-            margin-bottom: 20px;
-            padding: 18px 14px;
-            background: radial-gradient(circle at top, rgba(255, 209, 102, 0.18), transparent 70%);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 209, 102, 0.25);
+            margin-bottom: 22px;
+            padding: 20px 14px;
+            background: linear-gradient(135deg, rgba(255, 51, 102, 0.45), rgba(255, 190, 11, 0.35), rgba(0, 180, 216, 0.4));
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            border: 2px solid rgba(255, 230, 109, 0.55);
+            box-shadow: 0 10px 30px rgba(255, 0, 110, 0.3);
         }
 
         .hero-emoji {
-            font-size: 42px;
+            font-size: 44px;
             display: block;
             margin-bottom: 6px;
-            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35));
         }
 
         h1 {
-            font-size: 22px;
-            font-weight: 800;
+            font-size: 23px;
+            font-weight: 900;
             margin: 0;
-            background: linear-gradient(90deg, #fff, var(--gold), #fff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(255, 0, 110, 0.6), 0 0 20px rgba(255, 230, 109, 0.5);
         }
 
         .subtitle {
             font-size: 13px;
-            color: var(--text-muted);
+            font-weight: 600;
+            color: #fff3b0;
             margin-top: 6px;
         }
 
         /* Карточки */
         .card {
             position: relative;
-            background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
-            border-radius: 22px;
-            padding: 20px 18px 18px 18px;
-            margin-bottom: 24px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+            border-radius: 24px;
+            padding: 22px 16px 18px 16px;
+            margin-bottom: 26px;
+            box-shadow: 0 12px 28px rgba(16, 0, 43, 0.45);
             animation: slideUp 0.35s ease-out;
             overflow: visible;
+            backdrop-filter: blur(10px);
         }
 
         @keyframes slideUp {
@@ -143,22 +167,39 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Праздничное оформление карточек вопросов */
-        .question-card {
-            background: linear-gradient(145deg, rgba(26, 39, 72, 0.85), rgba(16, 25, 48, 0.92));
-            border-top: 2px solid rgba(255, 255, 255, 0.25);
+        /* 4 яркие разноцветные темы для карточек (никакого черного!) */
+        .theme-0 {
+            background: linear-gradient(145deg, rgba(217, 4, 41, 0.78), rgba(155, 34, 38, 0.85));
+            border: 2px solid #ffd166;
+        }
+        .theme-1 {
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.78), rgba(4, 120, 87, 0.88));
+            border: 2px solid #a7f3d0;
+        }
+        .theme-2 {
+            background: linear-gradient(145deg, rgba(37, 99, 235, 0.8), rgba(29, 78, 216, 0.88));
+            border: 2px solid #93c5fd;
+        }
+        .theme-3 {
+            background: linear-gradient(145deg, rgba(168, 85, 247, 0.8), rgba(107, 33, 168, 0.88));
+            border: 2px solid #f5d0fe;
+        }
+
+        .setup-card {
+            background: linear-gradient(145deg, rgba(255, 111, 0, 0.75), rgba(217, 4, 41, 0.82));
+            border: 2px solid #ffe66d;
         }
 
         /* Снежная шапка сверху карточки */
         .snow-cap {
             position: absolute;
-            top: -5px;
+            top: -6px;
             left: 14px;
             right: 14px;
-            height: 9px;
-            background: linear-gradient(180deg, #ffffff 0%, #dbeafe 100%);
-            border-radius: 10px 10px 6px 6px;
-            box-shadow: 0 3px 8px rgba(255, 255, 255, 0.35);
+            height: 10px;
+            background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+            border-radius: 12px 12px 6px 6px;
+            box-shadow: 0 4px 10px rgba(255, 255, 255, 0.45);
             pointer-events: none;
             z-index: 2;
         }
@@ -166,86 +207,80 @@
         .snow-cap::after {
             content: '';
             position: absolute;
-            top: 6px;
+            top: 7px;
             left: 18px;
             width: 14px;
-            height: 7px;
-            background: #dbeafe;
+            height: 8px;
+            background: #e0f2fe;
             border-radius: 0 0 10px 10px;
-            box-shadow: 42px 2px 0 #dbeafe, 110px -1px 0 #dbeafe, 185px 2px 0 #dbeafe;
+            box-shadow: 44px 2px 0 #e0f2fe, 115px -1px 0 #e0f2fe, 190px 2px 0 #e0f2fe;
         }
 
-        /* Новогодние наклейки по углам */
+        /* Новогодние стикеры по углам */
         .corner-sticker-tr {
             position: absolute;
-            top: -14px;
+            top: -16px;
             right: -6px;
-            font-size: 28px;
+            font-size: 32px;
             transform: rotate(12deg);
-            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
             pointer-events: none;
             z-index: 3;
-            animation: gentleSway 3s ease-in-out infinite alternate;
+            animation: gentleSway 2.8s ease-in-out infinite alternate;
         }
 
         .corner-sticker-bl {
             position: absolute;
-            bottom: -10px;
+            bottom: -12px;
             left: -6px;
-            font-size: 24px;
+            font-size: 28px;
             transform: rotate(-10deg);
-            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
             pointer-events: none;
             z-index: 3;
         }
 
-        /* Водяной знак на фоне карточки */
         .card-watermark {
             position: absolute;
-            right: 10px;
+            right: 12px;
             bottom: 8px;
-            font-size: 74px;
-            opacity: 0.06;
+            font-size: 80px;
+            opacity: 0.14;
             pointer-events: none;
             user-select: none;
             transform: rotate(-12deg);
         }
 
         @keyframes gentleSway {
-            0% { transform: rotate(8deg) scale(1); }
-            100% { transform: rotate(18deg) scale(1.06); }
+            0% { transform: rotate(6deg) scale(1); }
+            100% { transform: rotate(18deg) scale(1.08); }
         }
-
-        /* Разноцветные акценты карточек вопросов */
-        .q-card-0 { border-left: 4px solid var(--gold); box-shadow: 0 8px 25px rgba(255, 209, 102, 0.12); }
-        .q-card-1 { border-left: 4px solid var(--red); box-shadow: 0 8px 25px rgba(239, 71, 111, 0.12); }
-        .q-card-2 { border-left: 4px solid var(--green); box-shadow: 0 8px 25px rgba(6, 214, 160, 0.12); }
-        .q-card-3 { border-left: 4px solid var(--blue); box-shadow: 0 8px 25px rgba(56, 189, 248, 0.12); }
 
         .card-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 12px;
-            padding-right: 18px;
+            padding-right: 22px;
         }
 
         .badge {
-            background: linear-gradient(135deg, var(--red), #d90429);
-            padding: 5px 12px;
+            background: linear-gradient(135deg, #ffe66d, #ff9f1c);
+            color: #2b0900;
+            padding: 5px 13px;
             border-radius: 20px;
             font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            box-shadow: 0 2px 8px rgba(239, 71, 111, 0.45);
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
         }
 
         .hint-pill {
             font-size: 11px;
-            font-weight: 600;
-            color: var(--gold);
-            background: rgba(255, 209, 102, 0.12);
-            border: 1px solid rgba(255, 209, 102, 0.25);
+            font-weight: 700;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.4);
             padding: 4px 10px;
             border-radius: 12px;
         }
@@ -255,11 +290,11 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: rgba(0, 0, 0, 0.25);
+            background: rgba(255, 255, 255, 0.18);
             padding: 10px 14px;
-            border-radius: 14px;
+            border-radius: 16px;
             margin-top: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
         }
 
         .counter-controls {
@@ -273,71 +308,80 @@
             height: 36px;
             border-radius: 50%;
             border: none;
-            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-            color: #111;
-            font-size: 20px;
-            font-weight: 800;
+            background: #ffe66d;
+            color: #2b0900;
+            font-size: 22px;
+            font-weight: 900;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.1s;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.25);
         }
 
         .btn-circle:active { transform: scale(0.9); }
 
         .count-value {
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--gold);
+            font-size: 22px;
+            font-weight: 900;
+            color: #ffe66d;
             min-width: 28px;
             text-align: center;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
         }
 
         input[type="range"] {
             width: 100%;
             margin-top: 12px;
-            accent-color: var(--gold);
+            accent-color: #ffe66d;
             cursor: pointer;
         }
 
-        /* Поля ввода */
+        /* Светлые красочные поля ввода (без черного фона) */
         .question-input {
             width: 100%;
             padding: 14px 15px;
-            margin: 4px 0 10px 0;
+            margin: 4px 0 12px 0;
             border-radius: 14px;
-            border: 1.5px solid rgba(255, 209, 102, 0.3);
-            background: rgba(9, 16, 33, 0.8);
-            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.55);
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
             font-family: inherit;
             font-size: 14px;
-            font-weight: 600;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .question-input::placeholder,
+        input[type="text"].opt-input::placeholder {
+            color: rgba(255, 255, 255, 0.78);
+            font-weight: 500;
         }
 
         .question-input:focus {
             outline: none;
-            border-color: var(--gold);
-            box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.22);
+            background: rgba(255, 255, 255, 0.3);
+            border-color: #ffe66d;
+            box-shadow: 0 0 0 3px rgba(255, 230, 109, 0.35);
         }
 
         input[type="text"].opt-input {
             width: 100%;
-            padding: 12px 14px;
+            padding: 11px 13px;
             border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background: rgba(10, 18, 36, 0.65);
-            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
             font-family: inherit;
             font-size: 14px;
+            font-weight: 600;
             transition: all 0.2s;
         }
 
         input[type="text"].opt-input:focus {
             outline: none;
-            border-color: var(--gold);
-            box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.18);
+            background: rgba(255, 255, 255, 0.26);
+            border-color: #ffe66d;
         }
 
         .option-row {
@@ -345,26 +389,28 @@
             align-items: center;
             gap: 10px;
             margin-bottom: 8px;
-            padding: 4px 6px;
+            padding: 5px 8px;
             border-radius: 14px;
-            transition: background 0.2s, border 0.2s;
-            border: 1px solid transparent;
+            transition: all 0.2s;
+            border: 1.5px solid transparent;
         }
 
-        /* Подсветка строки с выбранным правильным ответом */
+        /* Яркая золотисто-изумрудная подсветка выбранного верного ответа */
         .option-row.correct-selected {
-            background: rgba(6, 214, 160, 0.12);
-            border: 1px solid rgba(6, 214, 160, 0.45);
+            background: rgba(255, 230, 109, 0.28);
+            border: 1.5px solid #ffe66d;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
         }
 
         .option-row.correct-selected .opt-input {
-            border-color: rgba(6, 214, 160, 0.6);
+            background: rgba(255, 255, 255, 0.28);
+            border-color: #ffffff;
         }
 
         input[type="radio"] {
             width: 22px;
             height: 22px;
-            accent-color: var(--green);
+            accent-color: #00e676;
             cursor: pointer;
             flex-shrink: 0;
         }
@@ -376,47 +422,47 @@
             justify-content: center;
             gap: 8px;
             width: 100%;
-            padding: 15px;
+            padding: 16px;
             border: none;
-            border-radius: 14px;
+            border-radius: 16px;
             font-family: inherit;
             font-size: 15px;
-            font-weight: 700;
+            font-weight: 800;
             color: #fff;
             cursor: pointer;
             margin-top: 12px;
-            transition: transform 0.12s, box-shadow 0.2s;
+            transition: transform 0.12s;
         }
 
         .btn:active { transform: scale(0.97); }
-        .btn-red { background: linear-gradient(135deg, #ef476f, #d90429); box-shadow: 0 6px 18px rgba(239, 71, 111, 0.4); }
-        .btn-green { background: linear-gradient(135deg, #06d6a0, #059669); color: #052e16; box-shadow: 0 6px 18px rgba(6, 214, 160, 0.35); }
-        .btn-gold { background: linear-gradient(135deg, #ffd166, #f4a261); color: #1f1300; box-shadow: 0 6px 18px rgba(255, 209, 102, 0.35); }
-        .btn-outline { background: transparent; border: 1.5px dashed rgba(255, 209, 102, 0.5); color: var(--gold); }
+        .btn-red { background: linear-gradient(135deg, #ff2a6d, #ff5e3a); box-shadow: 0 6px 20px rgba(255, 42, 109, 0.5); }
+        .btn-green { background: linear-gradient(135deg, #00e676, #00b4d8); color: #042f2e; box-shadow: 0 6px 20px rgba(0, 230, 118, 0.45); }
+        .btn-gold { background: linear-gradient(135deg, #ffe66d, #ff9f1c); color: #2b0900; box-shadow: 0 6px 20px rgba(255, 230, 109, 0.45); }
+        .btn-outline { background: rgba(255, 255, 255, 0.15); border: 2px dashed #ffe66d; color: #ffe66d; }
 
         /* Прогресс-бар при прохождении теста */
         .progress-wrapper {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.25);
             border-radius: 20px;
-            height: 10px;
+            height: 12px;
             width: 100%;
-            margin: 12px 0 4px 0;
+            margin: 12px 0 6px 0;
             overflow: hidden;
         }
 
         .progress-bar {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, var(--red), var(--gold), var(--green));
+            background: linear-gradient(90deg, #ffe66d, #00e676);
             border-radius: 20px;
             transition: width 0.3s ease;
         }
 
         .progress-text {
             font-size: 12px;
-            color: var(--gold);
+            color: #fff;
             text-align: right;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         /* Варианты ответа в режиме игры */
@@ -424,41 +470,42 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.18);
             padding: 13px 15px;
             border-radius: 14px;
             margin: 9px 0;
             cursor: pointer;
-            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
             transition: all 0.2s ease;
             font-size: 14px;
+            font-weight: 600;
             position: relative;
             z-index: 2;
         }
 
         .opt-letter {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.12);
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.25);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
+            font-weight: 800;
             font-size: 13px;
-            color: var(--gold);
+            color: #fff;
             flex-shrink: 0;
         }
 
         .quiz-option.selected {
-            border-color: var(--gold);
-            background: rgba(255, 209, 102, 0.18);
+            border-color: #ffe66d;
+            background: rgba(255, 230, 109, 0.35);
             transform: translateX(4px);
         }
 
         .quiz-option.selected .opt-letter {
-            background: var(--gold);
-            color: #111;
+            background: #ffe66d;
+            color: #2b0900;
         }
 
         /* Подиум и статистика */
@@ -474,19 +521,20 @@
         .podium-place {
             flex: 1;
             text-align: center;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 14px 14px 8px 8px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            border-radius: 16px 16px 8px 8px;
             padding: 10px 6px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.4);
         }
 
-        .place-1 { height: 115px; border-color: var(--gold); background: linear-gradient(180deg, rgba(255,209,102,0.25), rgba(255,255,255,0.05)); }
-        .place-2 { height: 95px; border-color: #cbd5e1; }
-        .place-3 { height: 80px; border-color: #d97706; }
+        .place-1 { height: 118px; border-color: #ffe66d; background: linear-gradient(180deg, rgba(255, 230, 109, 0.45), rgba(255, 159, 28, 0.25)); }
+        .place-2 { height: 96px; border-color: #e2e8f0; }
+        .place-3 { height: 82px; border-color: #fdba74; }
 
         .podium-name {
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 800;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -494,32 +542,38 @@
         }
 
         .podium-score {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--gold);
+            font-size: 14px;
+            font-weight: 900;
+            color: #ffe66d;
         }
 
         .stat-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px;
+            padding: 12px 14px;
             margin-bottom: 8px;
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            font-weight: 600;
         }
 
         .empty-box {
             text-align: center;
             padding: 24px 12px;
-            color: var(--text-muted);
+            color: #fff;
         }
 
         .hidden { display: none !important; }
     </style>
 </head>
 <body>
+
+<!-- Светящиеся огоньки боке -->
+<div class="bokeh b1"></div>
+<div class="bokeh b2"></div>
+<div class="bokeh b3"></div>
 
 <!-- Новогодняя гирлянда -->
 <div class="garland" id="garland"></div>
@@ -528,21 +582,21 @@
     <!-- ЭКРАН 1: КОНСТРУКТОР ТЕСТА -->
     <div id="create-screen" class="hidden">
         <div class="hero-header">
-            <span class="hero-emoji">🎄⛄✨</span>
+            <span class="hero-emoji">🎄⛄🎁</span>
             <h1>Новогодний Конструктор</h1>
-            <div class="subtitle">Создай свой праздничный квиз и проверь друзей</div>
+            <div class="subtitle">Создай яркий праздничный квиз и проверь друзей</div>
         </div>
 
-        <div class="card question-card">
+        <div class="card setup-card">
             <div class="snow-cap"></div>
             <div class="corner-sticker-tr">🎅</div>
-            <label style="font-size: 13px; font-weight: 700; color: var(--gold);">🎁 Название вашего теста:</label>
+            <label style="font-size: 13px; font-weight: 800; color: #ffe66d;">🎁 Название вашего теста:</label>
             <input type="text" id="quiz-title" class="question-input" style="margin-top: 8px;" placeholder="Например: Насколько хорошо ты меня знаешь? 🎅">
 
             <div class="count-selector">
                 <div>
-                    <div style="font-size: 13px; font-weight: 700;">Количество вопросов</div>
-                    <div style="font-size: 11px; color: var(--text-muted);">Выберите от 0 до 20</div>
+                    <div style="font-size: 13px; font-weight: 800;">Количество вопросов</div>
+                    <div style="font-size: 11px; color: #fff3b0;">Выберите от 0 до 20</div>
                 </div>
                 <div class="counter-controls">
                     <button type="button" class="btn-circle" onclick="changeQuestionCount(-1)">−</button>
@@ -584,7 +638,8 @@
 
         <div id="podium-container" class="podium hidden"></div>
 
-        <div class="card">
+        <div class="card theme-2">
+            <div class="snow-cap"></div>
             <div id="stats-list"></div>
         </div>
         <button type="button" class="btn btn-gold" onclick="shareQuiz()">📤 Отправить ссылку друзьям</button>
@@ -600,7 +655,6 @@
     const MAX_QUESTIONS = 20;
     let currentQuestionCount = 5;
 
-    // Тематические наборы украшений для каждой карточки вопроса
     const cardDecorations = [
         { topRight: '🎄', bottomLeft: '🎁', watermark: '🎄' },
         { topRight: '⛄', bottomLeft: '❄️', watermark: '⛄' },
@@ -625,8 +679,8 @@
             snow.innerHTML = icons[i % icons.length];
             snow.style.left = Math.random() * 100 + 'vw';
             snow.style.animationDuration = (Math.random() * 4 + 5) + 's';
-            snow.style.opacity = Math.random() * 0.65 + 0.2;
-            snow.style.fontSize = (Math.random() * 10 + 10) + 'px';
+            snow.style.opacity = Math.random() * 0.75 + 0.25;
+            snow.style.fontSize = (Math.random() * 10 + 11) + 'px';
             document.body.appendChild(snow);
         }
     }
@@ -654,7 +708,6 @@
         renderStats(statsData);
     }
 
-    // Подсветка выбранного правильного варианта в конструкторе
     function highlightCorrectRow(qIndex, optIndex) {
         for (let j = 0; j < 4; j++) {
             const row = document.getElementById(`row-${qIndex}-${j}`);
@@ -668,7 +721,6 @@
         }
     }
 
-    // Управление количеством вопросов (от 0 до 20)
     function setQuestionCount(val) {
         const newCount = Math.max(0, Math.min(MAX_QUESTIONS, parseInt(val) || 0));
         const savedInputs = {};
@@ -712,8 +764,9 @@
 
         if (count === 0) {
             container.innerHTML = `
-                <div class="card empty-box">
-                    <div style="font-size: 40px; margin-bottom: 8px;">⛄🎄</div>
+                <div class="card theme-2 empty-box">
+                    <div class="snow-cap"></div>
+                    <div style="font-size: 42px; margin-bottom: 8px;">⛄🎄</div>
                     <b>Выбрано 0 вопросов</b>
                     <p style="font-size: 13px; margin-top: 6px;">Передвиньте ползунок выше или нажмите «Добавить ещё вопрос», чтобы добавить карточки с вопросами.</p>
                 </div>
@@ -725,11 +778,11 @@
 
         for (let i = 0; i < count; i++) {
             const prev = savedInputs[i] || { q: "", c: "0", opts: ["", "", "", ""] };
-            const cardAccent = `q-card-${i % 4}`;
+            const themeClass = `theme-${i % 4}`;
             const decor = cardDecorations[i % cardDecorations.length];
 
             let html = `
-                <div class="card question-card ${cardAccent}">
+                <div class="card ${themeClass}">
                     <div class="snow-cap"></div>
                     <div class="corner-sticker-tr">${decor.topRight}</div>
                     <div class="corner-sticker-bl">${decor.bottomLeft}</div>
@@ -810,11 +863,11 @@
         const letters = ['А', 'Б', 'В', 'Г'];
 
         currentQuizData.questions.forEach((item, qIndex) => {
-            const cardAccent = `q-card-${qIndex % 4}`;
+            const themeClass = `theme-${qIndex % 4}`;
             const decor = cardDecorations[qIndex % cardDecorations.length];
 
             let html = `
-                <div class="card question-card ${cardAccent}">
+                <div class="card ${themeClass}">
                     <div class="snow-cap"></div>
                     <div class="corner-sticker-tr">${decor.topRight}</div>
                     <div class="corner-sticker-bl">${decor.bottomLeft}</div>
@@ -872,7 +925,7 @@
         tg.sendData(JSON.stringify(payload));
     }
 
-    // Отрисовка статистики и подиум
+    // Отрисовка статистики и подиума
     function renderStats(data) {
         document.getElementById('stats-title').innerText = `«${data.title}»`;
         const list = document.getElementById('stats-list');
@@ -904,7 +957,7 @@
             list.innerHTML += `
                 <div class="stat-item">
                     <span><b>${medal}</b> ${escapeHtml(r.name)}</span>
-                    <span style="color: var(--gold); font-weight:800;">${r.score} / ${r.total} 🎄</span>
+                    <span style="color: #ffe66d; font-weight:800;">${r.score} / ${r.total} 🎄</span>
                 </div>
             `;
         });
