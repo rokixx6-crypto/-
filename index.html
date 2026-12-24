@@ -6,78 +6,232 @@
     <title>Новогодний Квиз 🎄</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+
         :root {
-            --bg-color: #0b192c;
-            --card-bg: #152a45;
-            --accent-red: #d92b2b;
-            --accent-gold: #f5b041;
-            --accent-green: #27ae60;
-            --text-color: #ffffff;
+            --bg-top: #091326;
+            --bg-mid: #16223f;
+            --bg-bot: #23142c;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.16);
+            --gold: #ffd166;
+            --gold-dark: #f4a261;
+            --red: #ef476f;
+            --green: #06d6a0;
+            --blue: #118ab2;
+            --text: #f8f9fa;
+            --text-muted: #adb5bd;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background: linear-gradient(180deg, #07111e 0%, #132c4e 100%);
-            color: var(--text-color);
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+            color: var(--text);
             margin: 0;
-            padding: 16px;
+            padding: 16px 16px 40px 16px;
             min-height: 100vh;
-            box-sizing: border-box;
             overflow-x: hidden;
+            position: relative;
         }
 
+        /* Декоративная гирлянда сверху */
+        .garland {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 14px;
+            display: flex;
+            justify-content: space-around;
+            z-index: 1001;
+            pointer-events: none;
+        }
+
+        .bulb {
+            width: 10px;
+            height: 14px;
+            border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        .bulb:nth-child(4n+1) { background: #ef476f; box-shadow: 0 2px 12px #ef476f; animation-delay: 0s; }
+        .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 2px 12px #ffd166; animation-delay: 0.4s; }
+        .bulb:nth-child(4n+3) { background: #06d6a0; box-shadow: 0 2px 12px #06d6a0; animation-delay: 0.8s; }
+        .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 2px 12px #38bdf8; animation-delay: 1.2s; }
+
+        @keyframes glow {
+            0% { opacity: 0.4; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.15); }
+        }
+
+        /* Снежинки */
         .snowflake {
             position: fixed;
-            top: -10px;
-            color: #fff;
-            font-size: 1em;
+            top: -15px;
+            color: rgba(255, 255, 255, 0.75);
             user-select: none;
-            z-index: 1000;
+            z-index: 999;
             pointer-events: none;
             animation: fall linear infinite;
         }
 
         @keyframes fall {
-            to { transform: translateY(105vh); }
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(105vh) rotate(360deg); }
         }
 
         .container {
-            max-width: 500px;
-            margin: 0 auto;
+            max-width: 520px;
+            margin: 12px auto 0 auto;
             position: relative;
             z-index: 10;
         }
 
-        h1, h2 {
+        .hero-header {
             text-align: center;
-            color: var(--accent-gold);
-            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            padding: 18px 14px;
+            background: radial-gradient(circle at top, rgba(255, 209, 102, 0.18), transparent 70%);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 209, 102, 0.25);
         }
 
+        .hero-emoji {
+            font-size: 42px;
+            display: block;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 800;
+            margin: 0;
+            background: linear-gradient(90deg, #fff, var(--gold), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* Карточки в стиле Glassmorphism */
         .card {
-            background: var(--card-bg);
-            border: 1px solid rgba(245, 176, 65, 0.3);
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 16px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            animation: slideUp 0.35s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Разноцветные акценты карточек вопросов */
+        .q-card-0 { border-left: 4px solid var(--gold); }
+        .q-card-1 { border-left: 4px solid var(--red); }
+        .q-card-2 { border-left: 4px solid var(--green); }
+        .q-card-3 { border-left: 4px solid #38bdf8; }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, var(--red), #d90429);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(239, 71, 111, 0.4);
+        }
+
+        /* Контрол выбора количества вопросов */
+        .count-selector {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 10px 14px;
+            border-radius: 14px;
+            margin-top: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .counter-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: #111;
+            font-size: 20px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s;
+        }
+
+        .btn-circle:active { transform: scale(0.9); }
+
+        .count-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--gold);
+            min-width: 28px;
+            text-align: center;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            margin-top: 12px;
+            accent-color: var(--gold);
+            cursor: pointer;
         }
 
         input[type="text"] {
             width: 100%;
-            padding: 12px;
+            padding: 13px 14px;
             margin: 6px 0;
-            border-radius: 10px;
-            border: 1px solid #2c4c75;
-            background: #0d1d33;
-            color: white;
-            box-sizing: border-box;
-            font-size: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(10, 18, 36, 0.65);
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         input[type="text"]:focus {
             outline: none;
-            border-color: var(--accent-gold);
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.2);
         }
 
         .option-row {
@@ -90,98 +244,226 @@
         input[type="radio"] {
             width: 22px;
             height: 22px;
-            accent-color: var(--accent-green);
+            accent-color: var(--green);
             cursor: pointer;
+            flex-shrink: 0;
         }
 
+        /* Кнопки */
         .btn {
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             width: 100%;
-            padding: 14px;
+            padding: 15px;
             border: none;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: bold;
-            color: white;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
             cursor: pointer;
-            text-align: center;
             margin-top: 12px;
-            transition: transform 0.1s;
+            transition: transform 0.12s, box-shadow 0.2s;
         }
 
-        .btn:active { transform: scale(0.98); }
-        .btn-red { background: linear-gradient(45deg, #c0392b, #e74c3c); box-shadow: 0 4px 10px rgba(231, 76, 60, 0.4); }
-        .btn-green { background: linear-gradient(45deg, #219653, #27ae60); box-shadow: 0 4px 10px rgba(39, 174, 96, 0.4); }
-        .btn-gold { background: linear-gradient(45deg, #d68910, #f39c12); color: #000; }
+        .btn:active { transform: scale(0.97); }
+        .btn-red { background: linear-gradient(135deg, #ef476f, #d90429); box-shadow: 0 6px 18px rgba(239, 71, 111, 0.4); }
+        .btn-green { background: linear-gradient(135deg, #06d6a0, #059669); color: #052e16; box-shadow: 0 6px 18px rgba(6, 214, 160, 0.35); }
+        .btn-gold { background: linear-gradient(135deg, #ffd166, #f4a261); color: #1f1300; box-shadow: 0 6px 18px rgba(255, 209, 102, 0.35); }
+        .btn-outline { background: transparent; border: 1.5px dashed rgba(255, 209, 102, 0.5); color: var(--gold); }
 
+        /* Прогресс-бар при прохождении теста */
+        .progress-wrapper {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            height: 10px;
+            width: 100%;
+            margin: 12px 0 4px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--red), var(--gold), var(--green));
+            border-radius: 20px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: var(--gold);
+            text-align: right;
+            font-weight: 600;
+        }
+
+        /* Варианты ответа в режиме игры */
         .quiz-option {
-            background: #1d385c;
-            padding: 12px 16px;
-            border-radius: 10px;
-            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 13px 15px;
+            border-radius: 14px;
+            margin: 9px 0;
             cursor: pointer;
-            border: 2px solid transparent;
-            transition: 0.2s;
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+
+        .opt-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--gold);
+            flex-shrink: 0;
         }
 
         .quiz-option.selected {
-            border-color: var(--accent-gold);
-            background: #264875;
+            border-color: var(--gold);
+            background: rgba(255, 209, 102, 0.18);
+            transform: translateX(4px);
+        }
+
+        .quiz-option.selected .opt-letter {
+            background: var(--gold);
+            color: #111;
+        }
+
+        /* Подиум и статистика */
+        .podium {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 10px;
+            margin: 20px 0;
+            padding-top: 10px;
+        }
+
+        .podium-place {
+            flex: 1;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 14px 14px 8px 8px;
+            padding: 10px 6px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .place-1 { height: 115px; border-color: var(--gold); background: linear-gradient(180deg, rgba(255,209,102,0.25), rgba(255,255,255,0.05)); }
+        .place-2 { height: 95px; border-color: #cbd5e1; }
+        .place-3 { height: 80px; border-color: #d97706; }
+
+        .podium-name {
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin: 4px 0;
+        }
+
+        .podium-score {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--gold);
         }
 
         .stat-item {
             display: flex;
             justify-content: space-between;
-            padding: 10px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        .hidden { display: none; }
-        .badge {
-            background: var(--accent-red);
-            padding: 3px 8px;
-            border-radius: 8px;
-            font-size: 12px;
-            float: right;
+        .empty-box {
+            text-align: center;
+            padding: 24px 12px;
+            color: var(--text-muted);
         }
+
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
+<!-- Новогодняя гирлянда -->
+<div class="garland" id="garland"></div>
+
 <div class="container">
+    <!-- ЭКРАН 1: КОНСТРУКТОР ТЕСТА -->
     <div id="create-screen" class="hidden">
-        <h1>🎄 Создать Новогодний Тест</h1>
+        <div class="hero-header">
+            <span class="hero-emoji">🎄✨</span>
+            <h1>Новогодний Конструктор</h1>
+            <div class="subtitle">Создай свой праздничный квиз и проверь друзей</div>
+        </div>
+
         <div class="card">
-            <label>Название вашего теста:</label>
+            <label style="font-size: 13px; font-weight: 600; color: var(--gold);">🎁 Название вашего теста:</label>
             <input type="text" id="quiz-title" placeholder="Например: Насколько хорошо ты меня знаешь? 🎅">
+
+            <div class="count-selector">
+                <div>
+                    <div style="font-size: 13px; font-weight: 700;">Количество вопросов</div>
+                    <div style="font-size: 11px; color: var(--text-muted);">Выберите от 0 до 20</div>
+                </div>
+                <div class="counter-controls">
+                    <button type="button" class="btn-circle" onclick="changeQuestionCount(-1)">−</button>
+                    <span class="count-value" id="q-count-display">5</span>
+                    <button type="button" class="btn-circle" onclick="changeQuestionCount(1)">+</button>
+                </div>
+            </div>
+            <input type="range" id="q-count-slider" min="0" max="20" value="5" oninput="setQuestionCount(this.value)">
         </div>
+
         <div id="questions-container"></div>
-        <button class="btn btn-green" onclick="saveQuiz()">🎁 Сохранить и получить ссылку</button>
+
+        <button type="button" id="add-more-btn" class="btn btn-outline" onclick="changeQuestionCount(1)">➕ Добавить ещё вопрос</button>
+        <button type="button" class="btn btn-green" onclick="saveQuiz()">🚀 Сохранить и получить ссылку</button>
     </div>
 
+    <!-- ЭКРАН 2: ПРОХОЖДЕНИЕ ТЕСТА -->
     <div id="play-screen" class="hidden">
-        <h1 id="play-title">🎅 Загрузка теста...</h1>
-        <div id="play-container"></div>
-        <button class="btn btn-red" onclick="submitQuiz()">✨ Завершить тест</button>
-    </div>
-
-    <div id="result-screen" class="hidden">
-        <h1>🎉 Тест пройден!</h1>
-        <div class="card" style="text-align: center;">
-            <h2 id="score-text" style="font-size: 28px; margin: 10px 0;"></h2>
-            <p>Поделись этим тестом с друзьями, чтобы узнать их результат!</p>
-            <button class="btn btn-gold" onclick="shareQuiz()">📤 Поделиться тестом</button>
-            <button class="btn btn-green" onclick="openStats()">📊 Посмотреть статистику</button>
+        <div class="hero-header">
+            <span class="hero-emoji">🎅🎁</span>
+            <h1 id="play-title">Загрузка теста...</h1>
+            <div class="progress-wrapper">
+                <div class="progress-bar" id="play-progress"></div>
+            </div>
+            <div class="progress-text" id="play-progress-text">Отвечено: 0 из 0</div>
         </div>
+
+        <div id="play-container"></div>
+        <button type="button" class="btn btn-red" onclick="submitQuiz()">✨ Завершить и узнать результат</button>
     </div>
 
+    <!-- ЭКРАН 3: СТАТИСТИКА -->
     <div id="stats-screen" class="hidden">
-        <h1>📊 Статистика теста</h1>
+        <div class="hero-header">
+            <span class="hero-emoji">🏆🎄</span>
+            <h1>Таблица Лидеров</h1>
+            <div class="subtitle" id="stats-title"></div>
+        </div>
+
+        <div id="podium-container" class="podium hidden"></div>
+
         <div class="card">
-            <h3 id="stats-title" style="margin-top:0; color: var(--accent-gold);"></h3>
             <div id="stats-list"></div>
         </div>
-        <button class="btn btn-gold" onclick="shareQuiz()">📤 Отправить ссылку друзьям</button>
+        <button type="button" class="btn btn-gold" onclick="shareQuiz()">📤 Отправить ссылку друзьям</button>
     </div>
 </div>
 
@@ -189,25 +471,36 @@
     const tg = window.Telegram.WebApp;
     tg.expand();
 
-    // ВПИШИТЕ СЮДА USERNAME ВАШЕГО БОТА БЕЗ @
+    // ⚠️ ВПИШИТЕ СЮДА USERNAME ВАШЕГО БОТА БЕЗ @
     const BOT_USERNAME = "ВАШ_БОТ_USERNAME"; 
-    const TOTAL_QUESTIONS = 10;
+    const MAX_QUESTIONS = 20;
+    let currentQuestionCount = 5;
 
+    // Гирлянда
+    const garland = document.getElementById('garland');
+    for (let i = 0; i < 18; i++) {
+        const bulb = document.createElement('div');
+        bulb.className = 'bulb';
+        garland.appendChild(bulb);
+    }
+
+    // Снежинки
     function createSnow() {
-        const snowContainer = document.body;
-        for (let i = 0; i < 25; i++) {
+        const icons = ['❄', '❅', '✨'];
+        for (let i = 0; i < 22; i++) {
             let snow = document.createElement('div');
             snow.className = 'snowflake';
-            snow.innerHTML = '❄';
+            snow.innerHTML = icons[i % icons.length];
             snow.style.left = Math.random() * 100 + 'vw';
-            snow.style.animationDuration = (Math.random() * 3 + 4) + 's';
-            snow.style.opacity = Math.random();
+            snow.style.animationDuration = (Math.random() * 4 + 5) + 's';
+            snow.style.opacity = Math.random() * 0.7 + 0.2;
             snow.style.fontSize = (Math.random() * 10 + 10) + 'px';
-            snowContainer.appendChild(snow);
+            document.body.appendChild(snow);
         }
     }
     createSnow();
 
+    // Параметры URL
     const urlParams = new URLSearchParams(window.location.search);
     const mode = urlParams.get('mode') || 'create';
     const quizId = urlParams.get('quiz_id');
@@ -218,7 +511,7 @@
 
     if (mode === 'create') {
         document.getElementById('create-screen').classList.remove('hidden');
-        renderCreateForm();
+        renderCreateForm(currentQuestionCount);
     } else if (mode === 'play' && rawData) {
         document.getElementById('play-screen').classList.remove('hidden');
         currentQuizData = JSON.parse(decodeURIComponent(escape(atob(rawData))));
@@ -229,34 +522,107 @@
         renderStats(statsData);
     }
 
-    function renderCreateForm() {
+    // Управление количеством вопросов (от 0 до 20) с сохранением уже введенного текста
+    function setQuestionCount(val) {
+        const newCount = Math.max(0, Math.min(MAX_QUESTIONS, parseInt(val) || 0));
+        const savedInputs = {};
+
+        for (let i = 0; i < currentQuestionCount; i++) {
+            const qEl = document.getElementById(`q-${i}`);
+            if (qEl) {
+                const checkedRadio = document.querySelector(`input[name="correct-${i}"]:checked`);
+                savedInputs[i] = {
+                    q: qEl.value,
+                    c: checkedRadio ? checkedRadio.value : "0",
+                    opts: [0, 1, 2, 3].map(j => {
+                        const oEl = document.getElementById(`q-${i}-opt-${j}`);
+                        return oEl ? oEl.value : "";
+                    })
+                };
+            }
+        }
+
+        currentQuestionCount = newCount;
+        document.getElementById('q-count-display').innerText = currentQuestionCount;
+        document.getElementById('q-count-slider').value = currentQuestionCount;
+
+        const addBtn = document.getElementById('add-more-btn');
+        if (currentQuestionCount >= MAX_QUESTIONS) {
+            addBtn.classList.add('hidden');
+        } else {
+            addBtn.classList.remove('hidden');
+        }
+
+        renderCreateForm(currentQuestionCount, savedInputs);
+    }
+
+    function changeQuestionCount(delta) {
+        setQuestionCount(currentQuestionCount + delta);
+    }
+
+    function renderCreateForm(count, savedInputs = {}) {
         const container = document.getElementById('questions-container');
-        for (let i = 0; i < TOTAL_QUESTIONS; i++) {
-            let html = `
-                <div class="card">
-                    <span class="badge">Вопрос ${i + 1} / ${TOTAL_QUESTIONS}</span>
-                    <input type="text" id="q-${i}" placeholder="Введите текст вопроса...">
-                    <p style="font-size: 13px; color: #aaa; margin: 8px 0 4px;">Варианты (отметьте правильный кружком):</p>
+        container.innerHTML = "";
+
+        if (count === 0) {
+            container.innerHTML = `
+                <div class="card empty-box">
+                    <div style="font-size: 36px; margin-bottom: 8px;">⛄</div>
+                    <b>Выбрано 0 вопросов</b>
+                    <p style="font-size: 13px; margin-top: 6px;">Передвиньте ползунок выше или нажмите «Добавить ещё вопрос», чтобы добавить карточки с вопросами.</p>
+                </div>
             `;
+            return;
+        }
+
+        const letters = ['А', 'Б', 'В', 'Г'];
+
+        for (let i = 0; i < count; i++) {
+            const prev = savedInputs[i] || { q: "", c: "0", opts: ["", "", "", ""] };
+            const cardAccent = `q-card-${i % 4}`;
+
+            let html = `
+                <div class="card ${cardAccent}">
+                    <div class="card-top">
+                        <span class="badge">Вопрос ${i + 1} из ${count}</span>
+                        <span style="font-size: 12px; color: var(--text-muted);">🎄 Выберите верный ответ</span>
+                    </div>
+                    <input type="text" id="q-${i}" value="${escapeHtml(prev.q)}" placeholder="Напишите вопрос №${i + 1}...">
+                    <div style="margin-top: 8px;">
+            `;
+
             for (let j = 0; j < 4; j++) {
+                const isChecked = String(prev.c) === String(j) ? 'checked' : '';
                 html += `
                     <div class="option-row">
-                        <input type="radio" name="correct-${i}" value="${j}" ${j === 0 ? 'checked' : ''}>
-                        <input type="text" id="q-${i}-opt-${j}" placeholder="Вариант ${j + 1}">
+                        <input type="radio" name="correct-${i}" value="${j}" ${isChecked}>
+                        <input type="text" id="q-${i}-opt-${j}" value="${escapeHtml(prev.opts[j])}" placeholder="Вариант ${letters[j]}">
                     </div>
                 `;
             }
-            html += `</div>`;
+            html += `</div></div>`;
             container.innerHTML += html;
         }
+    }
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/"/g, "&quot;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
     }
 
     function saveQuiz() {
         const title = document.getElementById('quiz-title').value.trim();
         if (!title) return tg.showAlert("Введите название теста!");
 
+        if (currentQuestionCount === 0) {
+            return tg.showAlert("Добавьте хотя бы 1 вопрос, чтобы сохранить тест!");
+        }
+
         const questions = [];
-        for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+        for (let i = 0; i < currentQuestionCount; i++) {
             const qText = document.getElementById(`q-${i}`).value.trim();
             if (!qText) return tg.showAlert(`Заполните текст вопроса №${i + 1}!`);
 
@@ -280,14 +646,31 @@
         tg.sendData(JSON.stringify(payload));
     }
 
+    // Отрисовка теста для прохождения
     function renderPlayForm() {
-        document.getElementById('play-title').innerText = "🎄 " + currentQuizData.title;
+        document.getElementById('play-title').innerText = currentQuizData.title;
+        const total = currentQuizData.questions.length;
+        document.getElementById('play-progress-text').innerText = `Отвечено: 0 из ${total}`;
+
         const container = document.getElementById('play-container');
+        const letters = ['А', 'Б', 'В', 'Г'];
 
         currentQuizData.questions.forEach((item, qIndex) => {
-            let html = `<div class="card"><h3>${qIndex + 1}. ${item.q}</h3>`;
+            const cardAccent = `q-card-${qIndex % 4}`;
+            let html = `
+                <div class="card ${cardAccent}">
+                    <div class="card-top">
+                        <span class="badge">Вопрос ${qIndex + 1} / ${total}</span>
+                    </div>
+                    <h3 style="margin: 0 0 12px 0; font-size: 16px; line-height: 1.4;">${escapeHtml(item.q)}</h3>
+            `;
             item.opts.forEach((opt, optIndex) => {
-                html += `<div class="quiz-option" id="opt-${qIndex}-${optIndex}" onclick="selectOption(${qIndex}, ${optIndex})">${opt}</div>`;
+                html += `
+                    <div class="quiz-option" id="opt-${qIndex}-${optIndex}" onclick="selectOption(${qIndex}, ${optIndex})">
+                        <span class="opt-letter">${letters[optIndex]}</span>
+                        <span>${escapeHtml(opt)}</span>
+                    </div>
+                `;
             });
             html += `</div>`;
             container.innerHTML += html;
@@ -300,6 +683,12 @@
             document.getElementById(`opt-${qIndex}-${j}`).classList.remove('selected');
         }
         document.getElementById(`opt-${qIndex}-${optIndex}`).classList.add('selected');
+
+        const answered = Object.keys(userAnswers).length;
+        const total = currentQuizData.questions.length;
+        const percent = Math.round((answered / total) * 100);
+        document.getElementById('play-progress').style.width = percent + "%";
+        document.getElementById('play-progress-text').innerText = `Отвечено: ${answered} из ${total}`;
     }
 
     function submitQuiz() {
@@ -322,22 +711,48 @@
         tg.sendData(JSON.stringify(payload));
     }
 
+    // Отрисовка статистики и подиума
     function renderStats(data) {
-        document.getElementById('stats-title').innerText = data.title;
+        document.getElementById('stats-title').innerText = `«${data.title}»`;
         const list = document.getElementById('stats-list');
-        if (data.results.length === 0) {
-            list.innerHTML = "Пока никто не прошел этот тест ❄️";
+        const podium = document.getElementById('podium-container');
+
+        if (!data.results || data.results.length === 0) {
+            list.innerHTML = `<div class="empty-box">❄️ Пока никто не прошел этот тест.<br>Отправьте ссылку друзьям первым!</div>`;
             return;
         }
+
+        // Подиум топ-3
+        if (data.results.length >= 1) {
+            podium.classList.remove('hidden');
+            const top = data.results;
+            let podiumHtml = '';
+            if (top[1]) {
+                podiumHtml += `<div class="podium-place place-2"><div style="font-size:22px;">🥈</div><div class="podium-name">${escapeHtml(top[1].name)}</div><div class="podium-score">${top[1].score}/${top[1].total}</div></div>`;
+            }
+            if (top[0]) {
+                podiumHtml += `<div class="podium-place place-1"><div style="font-size:28px;">🥇</div><div class="podium-name">${escapeHtml(top[0].name)}</div><div class="podium-score">${top[0].score}/${top[0].total}</div></div>`;
+            }
+            if (top[2]) {
+                podiumHtml += `<div class="podium-place place-3"><div style="font-size:20px;">🥉</div><div class="podium-name">${escapeHtml(top[2].name)}</div><div class="podium-score">${top[2].score}/${top[2].total}</div></div>`;
+            }
+            podium.innerHTML = podiumHtml;
+        }
+
         data.results.forEach((r, idx) => {
-            let medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : "🎄";
-            list.innerHTML += `<div class="stat-item"><span>${medal} <b>${r.name}</b></span><span style="color: var(--accent-gold); font-weight:bold;">${r.score} / ${r.total}</span></div>`;
+            let medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+            list.innerHTML += `
+                <div class="stat-item">
+                    <span><b>${medal}</b> ${escapeHtml(r.name)}</span>
+                    <span style="color: var(--gold); font-weight:800;">${r.score} / ${r.total} 🎄</span>
+                </div>
+            `;
         });
     }
 
     function shareQuiz() {
         const shareUrl = `https://t.me/${BOT_USERNAME}?start=${quizId}`;
-        const text = `🎄 Пройди мой новогодний тест "${currentQuizData ? currentQuizData.title : ''}"!`;
+        const text = `🎄 Пройди мой новогодний тест!`;
         tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(text)}`);
     }
 </script>
