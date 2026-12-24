@@ -41,7 +41,6 @@
             position: relative;
         }
 
-        /* Декоративные светящиеся боке-огни на фоне */
         .bokeh {
             position: fixed;
             border-radius: 50%;
@@ -60,7 +59,6 @@
             100% { transform: translateY(-25px) scale(1.15); }
         }
 
-        /* Верхняя общая гирлянда экрана */
         .garland {
             position: fixed;
             top: 0;
@@ -91,7 +89,6 @@
             100% { opacity: 1; transform: scale(1.15); }
         }
 
-        /* Снежинки */
         .snowflake {
             position: fixed;
             top: -15px;
@@ -115,7 +112,6 @@
             z-index: 10;
         }
 
-        /* Праздничная шапка */
         .hero-header {
             position: relative;
             text-align: center;
@@ -151,12 +147,11 @@
             margin-top: 6px;
         }
 
-        /* Карточки */
         .card {
             position: relative;
             border-radius: 24px;
             padding: 30px 16px 20px 16px;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
             box-shadow: 0 12px 28px rgba(16, 0, 43, 0.45);
             animation: slideUp 0.35s ease-out;
             overflow: visible;
@@ -169,7 +164,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* 4 яркие разноцветные темы для карточек */
         .theme-0 {
             background: linear-gradient(145deg, rgba(217, 4, 41, 0.8), rgba(155, 34, 38, 0.88));
             border: 2px solid #ffd166;
@@ -192,11 +186,6 @@
             border: 2px solid #ffe66d;
         }
 
-        /* =========================================================
-           АККУРАТНЫЙ НОВОГОДНИЙ ДЕКОР: СНЕЖНАЯ ШАПКА, СОСУЛЬКИ И ОГОНЬКИ
-           ========================================================= */
-
-        /* Мягкий сугроб сверху карточки */
         .snow-ledge {
             position: absolute;
             top: -8px;
@@ -212,7 +201,6 @@
             z-index: 6;
         }
 
-        /* Плавные полупрозрачные сосульки, свисающие только из-под верхнего сугроба */
         .icicles-row {
             position: absolute;
             top: 5px;
@@ -237,7 +225,6 @@
         .icicle:nth-child(3n+2) { height: 9px;  width: 5px; opacity: 0.85; }
         .icicle:nth-child(3n+3) { height: 12px; width: 5px; }
 
-        /* Аккуратная гирлянда с маленькими огоньками, вплетённая в снежный край */
         .card-garland {
             position: absolute;
             top: -2px;
@@ -269,7 +256,6 @@
             100% { opacity: 1; transform: scale(1.2); }
         }
 
-        /* Новогодние стикеры по углам */
         .corner-sticker-tr {
             position: absolute;
             top: -18px;
@@ -350,7 +336,6 @@
             border-radius: 12px;
         }
 
-        /* Контрол выбора количества вопросов */
         .count-selector {
             position: relative;
             z-index: 3;
@@ -370,9 +355,6 @@
             gap: 12px;
         }
 
-        /* ==========================================
-           СТИЛЬ LIQUID GLASS ДЛЯ ВСЕХ КНОПОК
-           ========================================== */
         .btn-circle {
             position: relative;
             overflow: hidden;
@@ -417,9 +399,6 @@
 
         .btn-circle:active {
             transform: scale(0.88);
-            box-shadow:
-                0 2px 8px rgba(0, 0, 0, 0.3),
-                inset 0 1px 2px rgba(255, 255, 255, 0.6);
         }
 
         .count-value {
@@ -440,7 +419,6 @@
             cursor: pointer;
         }
 
-        /* Поля ввода */
         .question-input {
             position: relative;
             z-index: 3;
@@ -525,7 +503,7 @@
             flex-shrink: 0;
         }
 
-        /* Основные кнопки в стиле Apple Liquid Glass */
+        /* Кнопки Liquid Glass */
         .btn {
             position: relative;
             overflow: hidden;
@@ -598,66 +576,29 @@
 
         .btn:active {
             transform: scale(0.96);
-            box-shadow:
-                0 4px 14px rgba(0, 0, 0, 0.35),
-                inset 0 1px 2px rgba(255, 255, 255, 0.55),
-                inset 0 -2px 5px rgba(0, 0, 0, 0.3);
         }
 
         .btn-red {
-            background: linear-gradient(
-                135deg,
-                rgba(255, 42, 109, 0.58) 0%,
-                rgba(255, 94, 58, 0.38) 50%,
-                rgba(217, 4, 41, 0.55) 100%
-            );
+            background: linear-gradient(135deg, rgba(255, 42, 109, 0.58) 0%, rgba(255, 94, 58, 0.38) 50%, rgba(217, 4, 41, 0.55) 100%);
             border-color: rgba(255, 180, 200, 0.75);
-            box-shadow:
-                0 10px 28px rgba(255, 42, 109, 0.4),
-                inset 0 2px 3px rgba(255, 255, 255, 0.8),
-                inset 0 -3px 8px rgba(150, 0, 40, 0.35);
         }
 
         .btn-green {
-            background: linear-gradient(
-                135deg,
-                rgba(0, 230, 118, 0.52) 0%,
-                rgba(0, 180, 216, 0.38) 50%,
-                rgba(5, 150, 105, 0.55) 100%
-            );
+            background: linear-gradient(135deg, rgba(0, 230, 118, 0.52) 0%, rgba(0, 180, 216, 0.38) 50%, rgba(5, 150, 105, 0.55) 100%);
             border-color: rgba(167, 243, 208, 0.8);
-            box-shadow:
-                0 10px 28px rgba(0, 230, 118, 0.35),
-                inset 0 2px 3px rgba(255, 255, 255, 0.85),
-                inset 0 -3px 8px rgba(4, 90, 60, 0.35);
         }
 
         .btn-gold {
-            background: linear-gradient(
-                135deg,
-                rgba(255, 230, 109, 0.55) 0%,
-                rgba(255, 159, 28, 0.4) 50%,
-                rgba(245, 158, 11, 0.55) 100%
-            );
+            background: linear-gradient(135deg, rgba(255, 230, 109, 0.55) 0%, rgba(255, 159, 28, 0.4) 50%, rgba(245, 158, 11, 0.55) 100%);
             border-color: rgba(255, 243, 176, 0.85);
-            box-shadow:
-                0 10px 28px rgba(255, 190, 11, 0.38),
-                inset 0 2px 3px rgba(255, 255, 255, 0.85),
-                inset 0 -3px 8px rgba(140, 70, 0, 0.3);
         }
 
         .btn-outline {
-            background: linear-gradient(
-                135deg,
-                rgba(255, 255, 255, 0.26) 0%,
-                rgba(255, 255, 255, 0.08) 50%,
-                rgba(255, 255, 255, 0.2) 100%
-            );
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.2) 100%);
             border: 1.5px solid rgba(255, 255, 255, 0.6);
-            color: #ffffff;
         }
 
-        /* Прогресс-бар при прохождении теста */
+        /* Прогресс бар */
         .progress-wrapper {
             background: rgba(255, 255, 255, 0.25);
             border-radius: 20px;
@@ -672,7 +613,7 @@
             width: 0%;
             background: linear-gradient(90deg, #ffe66d, #00e676);
             border-radius: 20px;
-            transition: width 0.3s ease;
+            transition: width 0.35s ease;
         }
 
         .progress-text {
@@ -682,19 +623,15 @@
             font-weight: 700;
         }
 
-        /* Варианты ответа в режиме игры в стиле Liquid Glass */
+        /* Варианты ответа при прохождении */
         .quiz-option {
             position: relative;
             overflow: hidden;
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 12px;
-            background: linear-gradient(
-                135deg,
-                rgba(255, 255, 255, 0.28) 0%,
-                rgba(255, 255, 255, 0.1) 50%,
-                rgba(255, 255, 255, 0.2) 100%
-            );
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.2) 100%);
             backdrop-filter: blur(14px) saturate(160%);
             -webkit-backdrop-filter: blur(14px) saturate(160%);
             padding: 13px 15px;
@@ -706,26 +643,24 @@
                 0 6px 16px rgba(0, 0, 0, 0.18),
                 inset 0 1.5px 2px rgba(255, 255, 255, 0.7),
                 inset 0 -2px 5px rgba(0, 0, 0, 0.15);
-            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.16s ease, background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
             font-size: 14px;
             font-weight: 700;
             z-index: 3;
         }
 
-        .quiz-option::before {
-            content: '';
-            position: absolute;
-            top: 1px;
-            left: 3%;
-            right: 3%;
-            height: 44%;
-            border-radius: 14px 14px 40% 40%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
-            pointer-events: none;
+        .quiz-option-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
-        .quiz-option:active {
+        .quiz-option:active:not(.locked) {
             transform: scale(0.98);
+        }
+
+        .quiz-option.locked {
+            cursor: default;
         }
 
         .opt-letter {
@@ -734,7 +669,6 @@
             border-radius: 11px;
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.15));
             border: 1px solid rgba(255, 255, 255, 0.65);
-            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -744,28 +678,67 @@
             flex-shrink: 0;
         }
 
-        .quiz-option.selected {
-            border-color: #ffe66d;
-            background: linear-gradient(
-                135deg,
-                rgba(255, 230, 109, 0.55) 0%,
-                rgba(255, 190, 11, 0.32) 50%,
-                rgba(255, 230, 109, 0.48) 100%
-            );
-            box-shadow:
-                0 8px 22px rgba(255, 209, 102, 0.35),
-                inset 0 2px 3px rgba(255, 255, 255, 0.85),
-                inset 0 -2px 6px rgba(180, 100, 0, 0.25);
-            transform: translateX(4px);
+        /* Подсветка правильного и неправильного ответа */
+        .quiz-option.correct-answer {
+            border-color: #00ff88 !important;
+            background: linear-gradient(135deg, rgba(0, 230, 118, 0.72), rgba(5, 150, 105, 0.78)) !important;
+            box-shadow: 0 0 22px rgba(0, 230, 118, 0.55), inset 0 2px 3px rgba(255,255,255,0.85) !important;
+            transform: scale(1.01);
         }
 
-        .quiz-option.selected .opt-letter {
-            background: linear-gradient(135deg, #ffe66d, #ff9f1c);
-            color: #2b0900;
+        .quiz-option.correct-answer .opt-letter {
+            background: #ffffff;
+            color: #047857;
             border-color: #ffffff;
         }
 
-        /* Подиум и статистика */
+        .quiz-option.wrong-answer {
+            border-color: #ff4d6d !important;
+            background: linear-gradient(135deg, rgba(255, 42, 109, 0.75), rgba(185, 28, 28, 0.8)) !important;
+            box-shadow: 0 0 20px rgba(255, 42, 109, 0.5) !important;
+        }
+
+        .quiz-option.wrong-answer .opt-letter {
+            background: #ffffff;
+            color: #b91c1c;
+            border-color: #ffffff;
+        }
+
+        .quiz-option.dimmed {
+            opacity: 0.5;
+        }
+
+        .answer-status-icon {
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        /* Плашка мгновенного результата под вопросом */
+        .feedback-banner {
+            position: relative;
+            z-index: 3;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.4;
+            animation: slideUp 0.25s ease-out;
+        }
+
+        .feedback-banner.is-correct {
+            background: rgba(0, 230, 118, 0.26);
+            border: 1.5px solid #00ff88;
+            color: #ecfdf5;
+        }
+
+        .feedback-banner.is-wrong {
+            background: rgba(255, 42, 109, 0.28);
+            border: 1.5px solid #ff758f;
+            color: #fff1f2;
+        }
+
+        /* Пьедестал */
         .podium {
             display: flex;
             justify-content: center;
@@ -832,16 +805,13 @@
 </head>
 <body>
 
-<!-- Светящиеся огоньки боке -->
 <div class="bokeh b1"></div>
 <div class="bokeh b2"></div>
 <div class="bokeh b3"></div>
-
-<!-- Верхняя общая новогодняя гирлянда -->
 <div class="garland" id="garland"></div>
 
 <div class="container">
-    <!-- ЭКРАН 1: КОНСТРУКТОР ТЕСТА -->
+    <!-- ЭКРАН 1: СОЗДАНИЕ ТЕСТА -->
     <div id="create-screen" class="hidden">
         <div class="hero-header" id="hero-create">
             <span class="hero-emoji">🎄⛄🎁</span>
@@ -876,7 +846,7 @@
         <button type="button" class="btn btn-green" onclick="saveQuiz()">🚀 Сохранить и получить ссылку</button>
     </div>
 
-    <!-- ЭКРАН 2: ПРОХОЖДЕНИЕ ТЕСТА -->
+    <!-- ЭКРАН 2: ПОШАГОВОЕ ПРОХОЖДЕНИЕ ТЕСТА -->
     <div id="play-screen" class="hidden">
         <div class="hero-header" id="hero-play">
             <span class="hero-emoji">🎅🎁</span>
@@ -884,11 +854,13 @@
             <div class="progress-wrapper">
                 <div class="progress-bar" id="play-progress"></div>
             </div>
-            <div class="progress-text" id="play-progress-text">Отвечено: 0 из 0</div>
+            <div class="progress-text" id="play-progress-text">Вопрос 1 из 1 • Верно: 0</div>
         </div>
 
-        <div id="play-container"></div>
-        <button type="button" class="btn btn-red" onclick="submitQuiz()">✨ Завершить и узнать результат</button>
+        <div id="single-question-container"></div>
+
+        <button type="button" id="next-question-btn" class="btn btn-gold hidden" onclick="nextQuestion()">➡️ Следующий вопрос</button>
+        <button type="button" id="finish-quiz-btn" class="btn btn-green hidden" onclick="submitQuiz()">🎉 Завершить и сохранить результат</button>
     </div>
 
     <!-- ЭКРАН 3: СТАТИСТИКА -->
@@ -913,8 +885,7 @@
     const tg = window.Telegram.WebApp;
     tg.expand();
 
-    // ⚠️ ВПИШИТЕ СЮДА USERNAME ВАШЕГО БОТА БЕЗ @
-    const BOT_USERNAME = "ВАШ_БОТ_USERNAME"; 
+    const BOT_USERNAME = "Myrka444_bot";
     const MAX_QUESTIONS = 20;
     let currentQuestionCount = 5;
 
@@ -925,7 +896,6 @@
         { topRight: '🎅', bottomLeft: '🧦', watermark: '🎅' }
     ];
 
-    // Аккуратная снежная шапка, плавные сосульки сверху и маленькие огоньки
     function getContourDecorHTML() {
         let icicles = '';
         for (let i = 0; i < 14; i++) {
@@ -942,12 +912,10 @@
         `;
     }
 
-    // Добавляем контурный декор ко всем статичным блокам
     document.querySelectorAll('.decorated-box, .hero-header').forEach(el => {
         el.insertAdjacentHTML('afterbegin', getContourDecorHTML());
     });
 
-    // Верхняя общая гирлянда
     const garland = document.getElementById('garland');
     for (let i = 0; i < 18; i++) {
         const bulb = document.createElement('div');
@@ -955,7 +923,6 @@
         garland.appendChild(bulb);
     }
 
-    // Снежинки
     function createSnow() {
         const icons = ['❄', '❅', '✨'];
         for (let i = 0; i < 20; i++) {
@@ -971,14 +938,15 @@
     }
     createSnow();
 
-    // Параметры URL
     const urlParams = new URLSearchParams(window.location.search);
     const mode = urlParams.get('mode') || 'create';
     const quizId = urlParams.get('quiz_id');
     const rawData = urlParams.get('data');
 
     let currentQuizData = null;
-    let userAnswers = {};
+    let currentPlayIndex = 0;
+    let currentScore = 0;
+    let questionAnswered = false;
 
     if (mode === 'create') {
         document.getElementById('create-screen').classList.remove('hidden');
@@ -986,13 +954,14 @@
     } else if (mode === 'play' && rawData) {
         document.getElementById('play-screen').classList.remove('hidden');
         currentQuizData = JSON.parse(decodeURIComponent(escape(atob(rawData))));
-        renderPlayForm();
+        initPlayMode();
     } else if (mode === 'stats' && rawData) {
         document.getElementById('stats-screen').classList.remove('hidden');
         const statsData = JSON.parse(decodeURIComponent(escape(atob(rawData))));
         renderStats(statsData);
     }
 
+    /* ================= КОНСТРУКТОР ================= */
     function highlightCorrectRow(qIndex, optIndex) {
         for (let j = 0; j < 4; j++) {
             const row = document.getElementById(`row-${qIndex}-${j}`);
@@ -1140,81 +1109,135 @@
         tg.sendData(JSON.stringify(payload));
     }
 
-    // Отрисовка теста для прохождения
-    function renderPlayForm() {
+    /* ================= ПОШАГОВОЕ ПРОХОЖДЕНИЕ (ПО 1 ВОПРОСУ) ================= */
+    function initPlayMode() {
         document.getElementById('play-title').innerText = currentQuizData.title;
-        const total = currentQuizData.questions.length;
-        document.getElementById('play-progress-text').innerText = `Отвечено: 0 из ${total}`;
+        currentPlayIndex = 0;
+        currentScore = 0;
+        renderSingleQuestion();
+    }
 
-        const container = document.getElementById('play-container');
+    function renderSingleQuestion() {
+        questionAnswered = false;
+        document.getElementById('next-question-btn').classList.add('hidden');
+        document.getElementById('finish-quiz-btn').classList.add('hidden');
+
+        const total = currentQuizData.questions.length;
+        const item = currentQuizData.questions[currentPlayIndex];
+        const themeClass = `theme-${currentPlayIndex % 4}`;
+        const decor = cardDecorations[currentPlayIndex % cardDecorations.length];
         const letters = ['А', 'Б', 'В', 'Г'];
 
-        currentQuizData.questions.forEach((item, qIndex) => {
-            const themeClass = `theme-${qIndex % 4}`;
-            const decor = cardDecorations[qIndex % cardDecorations.length];
+        const progressPercent = Math.round((currentPlayIndex / total) * 100);
+        document.getElementById('play-progress').style.width = progressPercent + "%";
+        document.getElementById('play-progress-text').innerText = `Вопрос ${currentPlayIndex + 1} из ${total} • Верно: ${currentScore}`;
 
-            let html = `
-                <div class="card ${themeClass}">
-                    ${getContourDecorHTML()}
-                    <div class="corner-sticker-tr">${decor.topRight}</div>
-                    <div class="corner-sticker-bl">${decor.bottomLeft}</div>
-                    <div class="watermark-bg">
-                        <div class="card-watermark">${decor.watermark}</div>
-                    </div>
-
-                    <div class="card-top">
-                        <span class="badge">Вопрос ${qIndex + 1} / ${total}</span>
-                    </div>
-                    <h3 style="margin: 0 0 12px 0; font-size: 16px; line-height: 1.4; position: relative; z-index: 3;">${escapeHtml(item.q)}</h3>
-            `;
-            item.opts.forEach((opt, optIndex) => {
-                html += `
-                    <div class="quiz-option" id="opt-${qIndex}-${optIndex}" onclick="selectOption(${qIndex}, ${optIndex})">
+        let optionsHtml = '';
+        item.opts.forEach((opt, optIndex) => {
+            optionsHtml += `
+                <div class="quiz-option" id="single-opt-${optIndex}" onclick="handleSingleAnswer(${optIndex})">
+                    <div class="quiz-option-left">
                         <span class="opt-letter">${letters[optIndex]}</span>
                         <span>${escapeHtml(opt)}</span>
                     </div>
-                `;
-            });
-            html += `</div>`;
-            container.innerHTML += html;
+                    <span class="answer-status-icon" id="status-icon-${optIndex}"></span>
+                </div>
+            `;
         });
+
+        const container = document.getElementById('single-question-container');
+        container.innerHTML = `
+            <div class="card ${themeClass}" key="${currentPlayIndex}">
+                ${getContourDecorHTML()}
+                <div class="corner-sticker-tr">${decor.topRight}</div>
+                <div class="corner-sticker-bl">${decor.bottomLeft}</div>
+                <div class="watermark-bg">
+                    <div class="card-watermark">${decor.watermark}</div>
+                </div>
+
+                <div class="card-top">
+                    <span class="badge">Вопрос ${currentPlayIndex + 1} / ${total}</span>
+                    <span class="hint-pill">Счёт: ${currentScore} 🎄</span>
+                </div>
+                <h3 style="margin: 0 0 14px 0; font-size: 17px; line-height: 1.45; position: relative; z-index: 3;">${escapeHtml(item.q)}</h3>
+                ${optionsHtml}
+                <div id="instant-feedback" class="hidden"></div>
+            </div>
+        `;
     }
 
-    function selectOption(qIndex, optIndex) {
-        userAnswers[qIndex] = optIndex;
-        for (let j = 0; j < 4; j++) {
-            document.getElementById(`opt-${qIndex}-${j}`).classList.remove('selected');
-        }
-        document.getElementById(`opt-${qIndex}-${optIndex}`).classList.add('selected');
+    function handleSingleAnswer(selectedIndex) {
+        if (questionAnswered) return;
+        questionAnswered = true;
 
-        const answered = Object.keys(userAnswers).length;
         const total = currentQuizData.questions.length;
-        const percent = Math.round((answered / total) * 100);
-        document.getElementById('play-progress').style.width = percent + "%";
-        document.getElementById('play-progress-text').innerText = `Отвечено: ${answered} из ${total}`;
+        const item = currentQuizData.questions[currentPlayIndex];
+        const correctIndex = item.c;
+        const isCorrect = (selectedIndex === correctIndex);
+        const letters = ['А', 'Б', 'В', 'Г'];
+
+        if (isCorrect) {
+            currentScore++;
+        }
+
+        // Подсвечиваем варианты
+        for (let i = 0; i < item.opts.length; i++) {
+            const optEl = document.getElementById(`single-opt-${i}`);
+            const iconEl = document.getElementById(`status-icon-${i}`);
+            optEl.classList.add('locked');
+
+            if (i === correctIndex) {
+                optEl.classList.add('correct-answer');
+                iconEl.innerText = '✅';
+            } else if (i === selectedIndex && !isCorrect) {
+                optEl.classList.add('wrong-answer');
+                iconEl.innerText = '❌';
+            } else {
+                optEl.classList.add('dimmed');
+            }
+        }
+
+        // Показываем баннер с мгновенным разбором
+        const feedbackEl = document.getElementById('instant-feedback');
+        feedbackEl.classList.remove('hidden');
+        if (isCorrect) {
+            feedbackEl.className = 'feedback-banner is-correct';
+            feedbackEl.innerHTML = `🎉 <b>Верно!</b> Отличный ответ!`;
+        } else {
+            feedbackEl.className = 'feedback-banner is-wrong';
+            feedbackEl.innerHTML = `❄️ <b>Неверно!</b> Правильный ответ: <b>${letters[correctIndex]}) ${escapeHtml(item.opts[correctIndex])}</b>`;
+        }
+
+        // Обновляем прогресс-бар
+        const progressPercent = Math.round(((currentPlayIndex + 1) / total) * 100);
+        document.getElementById('play-progress').style.width = progressPercent + "%";
+        document.getElementById('play-progress-text').innerText = `Вопрос ${currentPlayIndex + 1} из ${total} • Верно: ${currentScore}`;
+
+        // Показываем кнопку перехода дальше или завершения
+        if (currentPlayIndex + 1 < total) {
+            document.getElementById('next-question-btn').classList.remove('hidden');
+        } else {
+            document.getElementById('finish-quiz-btn').classList.remove('hidden');
+        }
+    }
+
+    function nextQuestion() {
+        currentPlayIndex++;
+        renderSingleQuestion();
     }
 
     function submitQuiz() {
-        if (Object.keys(userAnswers).length < currentQuizData.questions.length) {
-            return tg.showAlert("Ответьте на все вопросы перед завершением!");
-        }
-
-        let score = 0;
-        currentQuizData.questions.forEach((item, idx) => {
-            if (userAnswers[idx] === item.c) score++;
-        });
-
         const payload = {
             action: "submit_result",
             quiz_id: quizId,
-            score: score,
+            score: currentScore,
             total: currentQuizData.questions.length
         };
 
         tg.sendData(JSON.stringify(payload));
     }
 
-    // Отрисовка статистики и подиума
+    /* ================= СТАТИСТИКА ================= */
     function renderStats(data) {
         document.getElementById('stats-title').innerText = `«${data.title}»`;
         const list = document.getElementById('stats-list');
