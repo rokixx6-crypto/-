@@ -964,18 +964,35 @@
     let currentScore = 0;
     let questionAnswered = false;
 
+        async function callEndpoint(name, body) {
+        const res = await fetch(`/endpoints/${name}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Telegram-Init-Data': tg.initData || ''
+            },
+            body: JSON.stringify(body)
+        });
+        return await res.json();
+    }
+
     if (mode === 'create') {
         document.getElementById('create-screen').classList.remove('hidden');
         renderCreateForm(currentQuestionCount);
-    } else if (mode === 'play' && rawData) {
-        document.getElementById('play-screen').classList.remove('hidden');
-        currentQuizData = JSON.parse(decodeURIComponent(escape(atob(rawData))));
-        initPlayMode();
-    } else if (mode === 'stats' && rawData) {
-        document.getElementById('stats-screen').classList.remove('hidden');
-        const statsData = JSON.parse(decodeURIComponent(escape(atob(rawData))));
-        renderStats(statsData);
+    } else if ((mode === 'play' || mode === 'stats') && quizId) {
+        callEndpoint('getQuiz', { quiz_id: quizId }).then(data => {
+            if (data.error) return tg.showAlert('Тест не найден!');
+            currentQuizData = data;
+            if (mode === 'play') {
+                document.getElementById('play-screen').classList.remove('hidden');
+                initPlayMode();
+            } else {
+                document.getElementById('stats-screen').classList.remove('hidden');
+                renderStats(data);
+            }
+        });
     }
+
 
     /* ================= КОНСТРУКТОР ================= */
     function highlightCorrectRow(qIndex, optIndex) {
@@ -1347,27 +1364,25 @@
         updateLeaderboard();
     }
 
-    function updateLeaderboard() {
+        async function updateLeaderboard() {
         const isAnon = document.getElementById('anon-checkbox').checked;
         const typed = document.getElementById('player-nickname-input').value.trim();
         const playerName = (isAnon || !typed) ? "🎭 Аноним" : typed;
 
-        let saved = [];
-        try { saved = JSON.parse(localStorage.getItem(getStorageKey()) || "[]"); } catch (e) {}
+        const data = await callEndpoint('saveResult', {
+            quiz_id: quizId,
+            display_name: playerName,
+            score: currentScore,
+            total: currentQuizData.questions.length
+        });
 
-        const record = { attemptId: currentAttemptId, name: playerName, score: currentScore, total: currentQuizData.questions.length };
-        const idx = saved.findIndex(r => r.attemptId === currentAttemptId);
-        if (idx >= 0) saved[idx] = record; else saved.push(record);
-
-        try { localStorage.setItem(getStorageKey(), JSON.stringify(saved)); } catch (e) {}
-
-        const baseResults = Array.isArray(currentQuizData.results) ? currentQuizData.results : [];
-        const merged = [...baseResults, ...saved].sort((a, b) => b.score - a.score);
-
-        document.getElementById('stats-list').innerHTML = "";
-        document.getElementById('podium-container').innerHTML = "";
-        renderStats({ title: currentQuizData.title, results: merged });
+        if (data && data.results) {
+            document.getElementById('stats-list').innerHTML = "";
+            document.getElementById('podium-container').innerHTML = "";
+            renderStats({ title: currentQuizData.title, results: data.results });
+        }
     }
+
 
 </script>
 </body>
