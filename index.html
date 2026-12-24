@@ -26,7 +26,6 @@
 
         body {
             font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-            /* Насыщенный красочный праздничный фон: изумрудно-сине-рубиновый с сиянием */
             background: 
                 radial-gradient(circle at 15% 15%, rgba(255, 51, 102, 0.45) 0%, transparent 45%),
                 radial-gradient(circle at 85% 25%, rgba(0, 230, 118, 0.35) 0%, transparent 45%),
@@ -167,26 +166,26 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* 4 яркие разноцветные темы для карточек (никакого черного!) */
+        /* 4 яркие разноцветные темы для карточек */
         .theme-0 {
-            background: linear-gradient(145deg, rgba(217, 4, 41, 0.78), rgba(155, 34, 38, 0.85));
+            background: linear-gradient(145deg, rgba(217, 4, 41, 0.8), rgba(155, 34, 38, 0.88));
             border: 2px solid #ffd166;
         }
         .theme-1 {
-            background: linear-gradient(145deg, rgba(16, 185, 129, 0.78), rgba(4, 120, 87, 0.88));
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.8), rgba(4, 120, 87, 0.9));
             border: 2px solid #a7f3d0;
         }
         .theme-2 {
-            background: linear-gradient(145deg, rgba(37, 99, 235, 0.8), rgba(29, 78, 216, 0.88));
+            background: linear-gradient(145deg, rgba(37, 99, 235, 0.82), rgba(29, 78, 216, 0.9));
             border: 2px solid #93c5fd;
         }
         .theme-3 {
-            background: linear-gradient(145deg, rgba(168, 85, 247, 0.8), rgba(107, 33, 168, 0.88));
+            background: linear-gradient(145deg, rgba(168, 85, 247, 0.82), rgba(107, 33, 168, 0.9));
             border: 2px solid #f5d0fe;
         }
 
         .setup-card {
-            background: linear-gradient(145deg, rgba(255, 111, 0, 0.75), rgba(217, 4, 41, 0.82));
+            background: linear-gradient(145deg, rgba(255, 111, 0, 0.78), rgba(217, 4, 41, 0.85));
             border: 2px solid #ffe66d;
         }
 
@@ -201,7 +200,7 @@
             border-radius: 12px 12px 6px 6px;
             box-shadow: 0 4px 10px rgba(255, 255, 255, 0.45);
             pointer-events: none;
-            z-index: 2;
+            z-index: 4;
         }
 
         .snow-cap::after {
@@ -225,7 +224,7 @@
             transform: rotate(12deg);
             filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
             pointer-events: none;
-            z-index: 3;
+            z-index: 5;
             animation: gentleSway 2.8s ease-in-out infinite alternate;
         }
 
@@ -237,18 +236,30 @@
             transform: rotate(-10deg);
             filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
             pointer-events: none;
-            z-index: 3;
+            z-index: 5;
         }
 
-        .card-watermark {
+        /* Обёртка для обрезки огромной фоновой картинки строго по границам карточки */
+        .watermark-bg {
             position: absolute;
-            right: 12px;
-            bottom: 8px;
-            font-size: 80px;
-            opacity: 0.14;
+            inset: 0;
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             pointer-events: none;
             user-select: none;
-            transform: rotate(-12deg);
+            z-index: 1;
+        }
+
+        /* Большая фоновая иллюстрация на всю карточку вопроса */
+        .card-watermark {
+            font-size: 270px;
+            line-height: 1;
+            opacity: 0.22;
+            transform: rotate(-8deg) scale(1.08);
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.25));
         }
 
         @keyframes gentleSway {
@@ -257,6 +268,8 @@
         }
 
         .card-top {
+            position: relative;
+            z-index: 3;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -287,6 +300,8 @@
 
         /* Контрол выбора количества вопросов */
         .count-selector {
+            position: relative;
+            z-index: 3;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -331,20 +346,25 @@
         }
 
         input[type="range"] {
+            position: relative;
+            z-index: 3;
             width: 100%;
             margin-top: 12px;
             accent-color: #ffe66d;
             cursor: pointer;
         }
 
-        /* Светлые красочные поля ввода (без черного фона) */
+        /* Светлые красочные поля ввода */
         .question-input {
+            position: relative;
+            z-index: 3;
             width: 100%;
             padding: 14px 15px;
             margin: 4px 0 12px 0;
             border-radius: 14px;
-            border: 2px solid rgba(255, 255, 255, 0.55);
-            background: rgba(255, 255, 255, 0.22);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.24);
+            backdrop-filter: blur(4px);
             color: #ffffff;
             font-family: inherit;
             font-size: 14px;
@@ -354,13 +374,13 @@
 
         .question-input::placeholder,
         input[type="text"].opt-input::placeholder {
-            color: rgba(255, 255, 255, 0.78);
-            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 600;
         }
 
         .question-input:focus {
             outline: none;
-            background: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.34);
             border-color: #ffe66d;
             box-shadow: 0 0 0 3px rgba(255, 230, 109, 0.35);
         }
@@ -369,8 +389,9 @@
             width: 100%;
             padding: 11px 13px;
             border-radius: 12px;
-            border: 1.5px solid rgba(255, 255, 255, 0.35);
-            background: rgba(255, 255, 255, 0.16);
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(4px);
             color: #ffffff;
             font-family: inherit;
             font-size: 14px;
@@ -380,11 +401,13 @@
 
         input[type="text"].opt-input:focus {
             outline: none;
-            background: rgba(255, 255, 255, 0.26);
+            background: rgba(255, 255, 255, 0.3);
             border-color: #ffe66d;
         }
 
         .option-row {
+            position: relative;
+            z-index: 3;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -395,15 +418,15 @@
             border: 1.5px solid transparent;
         }
 
-        /* Яркая золотисто-изумрудная подсветка выбранного верного ответа */
+        /* Подсветка выбранного верного ответа */
         .option-row.correct-selected {
-            background: rgba(255, 230, 109, 0.28);
+            background: rgba(255, 230, 109, 0.32);
             border: 1.5px solid #ffe66d;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
         }
 
         .option-row.correct-selected .opt-input {
-            background: rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.3);
             border-color: #ffffff;
         }
 
@@ -470,24 +493,25 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            background: rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
             padding: 13px 15px;
             border-radius: 14px;
             margin: 9px 0;
             cursor: pointer;
-            border: 2px solid rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.35);
             transition: all 0.2s ease;
             font-size: 14px;
             font-weight: 600;
             position: relative;
-            z-index: 2;
+            z-index: 3;
         }
 
         .opt-letter {
             width: 30px;
             height: 30px;
             border-radius: 10px;
-            background: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.28);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -499,7 +523,7 @@
 
         .quiz-option.selected {
             border-color: #ffe66d;
-            background: rgba(255, 230, 109, 0.35);
+            background: rgba(255, 230, 109, 0.38);
             transform: translateX(4px);
         }
 
@@ -548,6 +572,8 @@
         }
 
         .stat-item {
+            position: relative;
+            z-index: 3;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -560,6 +586,8 @@
         }
 
         .empty-box {
+            position: relative;
+            z-index: 3;
             text-align: center;
             padding: 24px 12px;
             color: #fff;
@@ -590,7 +618,9 @@
         <div class="card setup-card">
             <div class="snow-cap"></div>
             <div class="corner-sticker-tr">🎅</div>
-            <label style="font-size: 13px; font-weight: 800; color: #ffe66d;">🎁 Название вашего теста:</label>
+            <div class="watermark-bg"><div class="card-watermark" style="font-size: 200px;">🎁</div></div>
+
+            <label style="position: relative; z-index: 3; font-size: 13px; font-weight: 800; color: #ffe66d;">🎁 Название вашего теста:</label>
             <input type="text" id="quiz-title" class="question-input" style="margin-top: 8px;" placeholder="Например: Насколько хорошо ты меня знаешь? 🎅">
 
             <div class="count-selector">
@@ -640,6 +670,7 @@
 
         <div class="card theme-2">
             <div class="snow-cap"></div>
+            <div class="watermark-bg"><div class="card-watermark" style="font-size: 210px;">🏆</div></div>
             <div id="stats-list"></div>
         </div>
         <button type="button" class="btn btn-gold" onclick="shareQuiz()">📤 Отправить ссылку друзьям</button>
@@ -659,7 +690,7 @@
         { topRight: '🎄', bottomLeft: '🎁', watermark: '🎄' },
         { topRight: '⛄', bottomLeft: '❄️', watermark: '⛄' },
         { topRight: '🦌', bottomLeft: '🔔', watermark: '🦌' },
-        { topRight: '🎅', bottomLeft: '🧦', watermark: '❄️' }
+        { topRight: '🎅', bottomLeft: '🧦', watermark: '🎅' }
     ];
 
     // Гирлянда
@@ -786,14 +817,16 @@
                     <div class="snow-cap"></div>
                     <div class="corner-sticker-tr">${decor.topRight}</div>
                     <div class="corner-sticker-bl">${decor.bottomLeft}</div>
-                    <div class="card-watermark">${decor.watermark}</div>
+                    <div class="watermark-bg">
+                        <div class="card-watermark">${decor.watermark}</div>
+                    </div>
 
                     <div class="card-top">
                         <span class="badge">Вопрос ${i + 1} из ${count}</span>
                         <span class="hint-pill">✨ Отметьте верный</span>
                     </div>
                     <input type="text" id="q-${i}" class="question-input" value="${escapeHtml(prev.q)}" placeholder="Напишите вопрос №${i + 1}...">
-                    <div style="margin-top: 4px; position: relative; z-index: 2;">
+                    <div style="margin-top: 4px; position: relative; z-index: 3;">
             `;
 
             for (let j = 0; j < 4; j++) {
@@ -871,12 +904,14 @@
                     <div class="snow-cap"></div>
                     <div class="corner-sticker-tr">${decor.topRight}</div>
                     <div class="corner-sticker-bl">${decor.bottomLeft}</div>
-                    <div class="card-watermark">${decor.watermark}</div>
+                    <div class="watermark-bg">
+                        <div class="card-watermark">${decor.watermark}</div>
+                    </div>
 
                     <div class="card-top">
                         <span class="badge">Вопрос ${qIndex + 1} / ${total}</span>
                     </div>
-                    <h3 style="margin: 0 0 12px 0; font-size: 16px; line-height: 1.4; position: relative; z-index: 2;">${escapeHtml(item.q)}</h3>
+                    <h3 style="margin: 0 0 12px 0; font-size: 16px; line-height: 1.4; position: relative; z-index: 3;">${escapeHtml(item.q)}</h3>
             `;
             item.opts.forEach((opt, optIndex) => {
                 html += `
